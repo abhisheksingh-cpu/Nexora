@@ -58,7 +58,7 @@ stopButton.addEventListener("click", async () => {
   ]);
   await chrome.storage.local.set({ nexoraRecording: false });
   const tab = (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
-  if (tab?.id) chrome.tabs.sendMessage(tab.id, { type: "TESTFLOW_STOP_OBSERVING" }).catch(() => {});
+  if (tab?.id) chrome.tabs.sendMessage(tab.id, { type: "NEXORA_STOP_OBSERVING" }).catch(() => {});
   const events = state.nexoraEvents || [];
   if (events.length < 2) {
     show("Not enough activity to save a workflow. Nothing was uploaded.");
