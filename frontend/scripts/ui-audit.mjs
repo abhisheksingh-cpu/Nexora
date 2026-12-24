@@ -177,7 +177,7 @@ try {
         if (!nav || !main) return null;
         const navBox = nav.getBoundingClientRect();
         const mainBox = main.getBoundingClientRect();
-        return { width: navBox.width, bottom: navBox.bottom, mainTop: mainBox.top };
+        return { width: navBox.width, bottom: navBox.bottom, mainTop: mainBox.top, activeCount: nav.querySelectorAll('[aria-current="page"]').length };
       })()
     }));
     assert.ok(response, `Route ${route} did not return a response.`);
@@ -185,6 +185,9 @@ try {
     assert.ok(result.mainCount >= 1, `Route ${route} is missing a main landmark.`);
     assert.ok(result.bodyText.length > 0, `Route ${route} rendered an empty page.`);
     assert.ok(result.documentWidth <= result.viewportWidth, `Route ${route} overflows horizontally on desktop.`);
+    if (result.navigation) {
+      assert.equal(result.navigation.activeCount, 1, `Route ${route} must expose exactly one active primary navigation link.`);
+    }
     if (["/pocket/", "/twin/"].includes(route)) {
       assert.ok(result.navigation, `Route ${route} is missing product navigation.`);
       assert.ok(Math.abs(result.navigation.width - result.viewportWidth) <= 1, `Route ${route} navigation must span the viewport.`);
