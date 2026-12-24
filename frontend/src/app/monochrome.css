@@ -430,3 +430,10 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
   .tf-settings-footer { align-items: stretch !important; flex-direction: column !important; }
   .tf-settings-primary { width: 100% !important; }
 }
+
+
+.tf-settings-topbar { display: flex !important; align-items: center !important; justify-content: space-between !important; width: 100% !important; max-width: 1040px !important; margin: 0 auto 54px !important; padding: 2px 0 14px !important; border-bottom: 1px solid #eee !important; }
+.tf-settings-wordmark { color: #111 !important; font-size: 19px !important; font-weight: 750 !important; line-height: 1 !important; letter-spacing: -.055em !important; text-decoration: none !important; }
+.tf-settings-topbar > a:last-child { color: #444 !important; font-size: 12px !important; text-decoration: none !important; }
+.tf-settings-topbar > a:last-child:hover { color: #000 !important; text-decoration: underline !important; }
+@media (max-width: 560px) { .tf-settings-topbar { margin-bottom: 36px !important; } }
