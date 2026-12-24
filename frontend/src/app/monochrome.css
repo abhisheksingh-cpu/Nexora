@@ -271,3 +271,89 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
     padding-inline: 7px !important;
   }
 }
+
+
+
+/* Authentication: deliberate, accessible monochrome entry point. */
+.tf-auth-screen {
+  display: grid !important;
+  place-items: center !important;
+  min-height: 100dvh !important;
+  padding: clamp(16px, 4vw, 48px) !important;
+  background: #f5f5f5 !important;
+  color: #111 !important;
+}
+.tf-auth-layout {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, .95fr) !important;
+  width: min(1080px, 100%) !important;
+  min-height: min(680px, calc(100dvh - 64px)) !important;
+  overflow: hidden !important;
+  border: 1px solid #dedede !important;
+  border-radius: 14px !important;
+  background: #fff !important;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 7%) !important;
+}
+.tf-auth-story {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  min-width: 0 !important;
+  padding: clamp(28px, 5vw, 58px) !important;
+  background: #111 !important;
+  color: #fff !important;
+}
+.tf-auth-wordmark, .tf-auth-wordmark span { color: #fff !important; text-decoration: none !important; }
+.tf-auth-wordmark { display: inline-flex !important; align-items: center !important; gap: 10px !important; font-size: 19px !important; font-weight: 700 !important; }
+.tf-auth-wordmark img { filter: grayscale(1) brightness(0) invert(1); }
+.tf-auth-story-copy { max-width: 440px; margin-block: 64px; }
+.tf-auth-kicker { color: #888 !important; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .12em !important; }
+.tf-auth-story-copy h1 { margin: 14px 0 16px !important; color: #fff !important; font-size: clamp(34px, 4.2vw, 52px) !important; line-height: 1.06 !important; letter-spacing: -.05em !important; }
+.tf-auth-story-copy p { max-width: 380px; color: #c7c7c7 !important; font-size: 15px !important; line-height: 1.7 !important; }
+.tf-auth-story-copy ul { display: grid; gap: 15px; margin: 32px 0 0; padding: 0; list-style: none; color: #e5e5e5; font-size: 13px; }
+.tf-auth-story-copy li { display: flex; gap: 12px; align-items: center; }
+.tf-auth-story-copy li span { color: #888; font-variant-numeric: tabular-nums; }
+.tf-auth-story-foot { color: #888 !important; font-size: 11px !important; }
+.tf-auth-form-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  padding: clamp(28px, 5vw, 64px) !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+.tf-auth-form-head { margin-bottom: 28px !important; }
+.tf-auth-form-head h2 { margin: 10px 0 7px !important; color: #111 !important; font-size: 28px !important; line-height: 1.2 !important; letter-spacing: -.035em !important; }
+.tf-auth-form-head p, .tf-auth-local-note { color: #666 !important; font-size: 13px !important; line-height: 1.6 !important; }
+.tf-auth-form-panel form { display: grid !important; gap: 17px !important; width: 100% !important; }
+.tf-auth-form-panel form > label { display: grid !important; gap: 7px !important; color: #333 !important; font-size: 12px !important; font-weight: 650 !important; }
+.tf-auth-form-panel input {
+  width: 100% !important;
+  min-height: 44px !important;
+  padding: 10px 12px !important;
+  border: 1px solid #c8c8c8 !important;
+  border-radius: 7px !important;
+  background: #fff !important;
+  color: #111 !important;
+}
+.tf-auth-form-panel input:focus { border-color: #111 !important; outline: 2px solid rgb(0 0 0 / 10%) !important; }
+.tf-auth-password { display: flex !important; align-items: center !important; gap: 8px !important; }
+.tf-auth-password button { flex: 0 0 auto !important; min-height: 40px !important; padding: 8px 11px !important; }
+.tf-auth-submit { display: flex !important; align-items: center !important; justify-content: space-between !important; min-height: 46px !important; margin-top: 5px !important; padding: 10px 14px !important; background: #111 !important; color: #fff !important; border-color: #111 !important; }
+.tf-auth-submit:hover { background: #333 !important; color: #fff !important; }
+.tf-auth-form-error { padding: 10px 12px; border: 1px solid #aaa; border-radius: 7px; background: #f2f2f2; color: #222; font-size: 13px; }
+.tf-auth-password-help { color: #666 !important; font-size: 11px !important; }
+.tf-auth-switch-line { margin: 22px 0 0 !important; color: #666 !important; font-size: 12px !important; }
+.tf-auth-switch-line button { padding: 0 !important; border: 0 !important; background: transparent !important; color: #111 !important; font-weight: 700 !important; text-decoration: underline !important; }
+.tf-auth-local-note { margin-top: 28px !important; padding-top: 16px !important; border-top: 1px solid #e5e5e5 !important; font-size: 11px !important; }
+@media (max-width: 760px) {
+  .tf-auth-screen { display: block !important; padding: 0 !important; background: #fff !important; }
+  .tf-auth-layout { grid-template-columns: minmax(0, 1fr) !important; min-height: 100dvh !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+  .tf-auth-story { min-height: 270px !important; padding: 24px !important; }
+  .tf-auth-story-copy { margin: 28px 0 22px !important; }
+  .tf-auth-story-copy h1 { font-size: 34px !important; }
+  .tf-auth-story-copy ul { display: none !important; }
+  .tf-auth-story-foot { display: none !important; }
+  .tf-auth-form-panel { padding: 30px 24px 38px !important; }
+}
