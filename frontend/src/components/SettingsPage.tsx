@@ -10,6 +10,7 @@ export default function SettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [loadFailed, setLoadFailed] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -28,7 +29,7 @@ export default function SettingsPage() {
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, []);
+  }, [retryCount]);
 
   async function saveProfile() {
     setSaving(true);
@@ -73,7 +74,7 @@ export default function SettingsPage() {
             </div>
             <div className="tf-settings-footer">
               <p role="status" aria-live="polite">{loading ? "Loading profile…" : notice}</p>
-              {loadFailed && <button className="tf-settings-retry" type="button" onClick={() => window.location.reload()} disabled={loading || saving}>Retry</button>}
+              {loadFailed && <button className="tf-settings-retry" type="button" onClick={() => setRetryCount(count => count + 1)} disabled={loading || saving}>Retry</button>}
               <button className="tf-settings-primary" type="button" onClick={() => void saveProfile()} disabled={loading || saving || loadFailed}>
                 {saving ? "Saving…" : "Save changes"}
               </button>
