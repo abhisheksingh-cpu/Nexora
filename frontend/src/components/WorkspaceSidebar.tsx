@@ -10,8 +10,7 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
   return (
     <header className="tf-left tf-top-navigation">
       <a className="tf-brand" href="/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>
-        <img className="tf-brand-symbol" src="/nexora-mark.svg" alt="" aria-hidden="true" />
-        <span>Nexora</span>
+        <span className="tf-brand-wordmark">Nexora</span>
       </a>
       <nav className="tf-top-links" aria-label="Primary navigation">
         <a href="/" className="tf-top-link">Workspace</a>
