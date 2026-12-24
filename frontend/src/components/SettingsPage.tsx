@@ -44,7 +44,7 @@ export default function SettingsPage() {
 
   async function saveProfile() {
     try {
-      await saveAccountPreferences({ profile: { firstName, lastName }, preferences: {} });
+      await saveAccountPreferences({ profile: { firstName, lastName }, preferences: { toggles: {}, selects: {} } });
       setNotice("Profile saved to your Nexora workspace.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Could not save profile.");
