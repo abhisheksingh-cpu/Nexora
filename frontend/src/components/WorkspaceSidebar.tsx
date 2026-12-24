@@ -9,9 +9,9 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
   onSignOut?: () => void;
   accountEmail?: string | null;
 }) {
-  const pathname = (usePathname() || "/").replace(/\\/+$/, "") || "/";
+  const pathname = (usePathname() || "/").replace(/\/+$/, "") || "/";
   const isCurrent = (href: string) => {
-    const target = href.replace(/\\/+$/, "") || "/";
+    const target = href.replace(/\/+$/, "") || "/";
     return target === "/" ? pathname === "/" : pathname === target || pathname.startsWith(target + "/");
   };
 
