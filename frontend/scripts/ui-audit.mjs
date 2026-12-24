@@ -80,6 +80,34 @@ try {
   assert.ok(mobile.documentWidth <= mobile.viewportWidth, "Mobile layout must not overflow horizontally.");
   assert.ok(mobile.content.x >= 0 && mobile.content.right <= mobile.viewportWidth, "Mobile content must stay inside the viewport.");
 
+  const authPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  const authErrors = [];
+  authPage.on("pageerror", error => authErrors.push(error.message));
+  await authPage.route("**/api/config", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ demo_mode: false, replay: false, scenarios: [] })
+  }));
+  await authPage.route("**/api/auth/me", route => route.fulfill({
+    status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Not signed in" })
+  }));
+  await authPage.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await authPage.locator("#tf-account-heading").waitFor({ state: "visible" });
+  await authPage.screenshot({ path: new URL("nexora-auth-desktop.png", outputDir).pathname, fullPage: true });
+  await authPage.getByLabel("Email address").fill("qa@example.com");
+  await authPage.getByRole("button", { name: "Show password" }).click();
+  assert.equal(await authPage.locator("#tf-account-password").getAttribute("type"), "text", "Password visibility toggle must work.");
+  await authPage.getByRole("button", { name: "Hide password" }).click();
+  assert.equal(await authPage.locator("#tf-account-password").getAttribute("type"), "password", "Password visibility toggle must restore masking.");
+  await authPage.setViewportSize({ width: 390, height: 844 });
+  const authMobile = await authPage.evaluate(() => ({
+    viewportWidth: document.documentElement.clientWidth,
+    documentWidth: document.documentElement.scrollWidth
+  }));
+  assert.ok(authMobile.documentWidth <= authMobile.viewportWidth, "Authentication screen overflows horizontally on mobile.");
+  await authPage.screenshot({ path: new URL("nexora-auth-mobile.png", outputDir).pathname, fullPage: true });
+  assert.deepEqual(authErrors, [], `Authentication browser errors: ${authErrors.join("; ")}`);
+  await authPage.close();
+
   const routes = [
     "/", "/runs/", "/settings/", "/pocket/", "/twin/", "/remote/",
     "/analytics/", "/assistant/", "/contracts/", "/credentials/",
@@ -119,7 +147,7 @@ try {
     routeResults.push({ route, status: response.status(), desktopWidth: result.documentWidth, mobileWidth: mobile.documentWidth, mainCount: result.mainCount });
   }
   assert.deepEqual(pageErrors, [], `Unhandled browser errors: ${pageErrors.join("; ")}`);
-  console.log(JSON.stringify({ desktop: boxes, mobile, routes: routeResults, pageErrors, screenshots: ["nexora-desktop.png", "nexora-mobile.png", "nexora-settings.png", "nexora-pocket.png", "nexora-twin.png"], disabledControls }, null, 2));
+  console.log(JSON.stringify({ desktop: boxes, mobile, routes: routeResults, pageErrors, screenshots: ["nexora-desktop.png", "nexora-mobile.png", "nexora-auth-desktop.png", "nexora-auth-mobile.png", "nexora-settings.png", "nexora-pocket.png", "nexora-twin.png"], disabledControls }, null, 2));
 } finally {
   await browser.close();
 }
