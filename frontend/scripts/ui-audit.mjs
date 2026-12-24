@@ -171,6 +171,9 @@ try {
       documentWidth: document.documentElement.scrollWidth,
       mainCount: document.querySelectorAll("main").length,
       background: getComputedStyle(document.body).backgroundColor,
+      unnamedButtons: [...document.querySelectorAll("button")].filter(node => node.getClientRects().length && !(node.getAttribute("aria-label") || node.innerText || "").trim()).map(node => node.outerHTML),
+      unnamedFields: [...document.querySelectorAll("input:not([type='hidden']), textarea, select")].filter(node => node.getClientRects().length && !(node.getAttribute("aria-label") || node.getAttribute("aria-labelledby") || node.labels?.length)).map(node => node.outerHTML),
+      emptyLinks: [...document.querySelectorAll("a")].filter(node => node.getClientRects().length && !(node.getAttribute("href") || "").trim()).map(node => node.outerHTML),
       navigation: (() => {
         const nav = document.querySelector(".tf-top-navigation");
         const main = document.querySelector(".tf-product-main");
@@ -184,6 +187,9 @@ try {
     assert.equal(response.status(), 200, `Route ${route} returned HTTP ${response.status()}.`);
     assert.ok(result.mainCount >= 1, `Route ${route} is missing a main landmark.`);
     assert.ok(result.bodyText.length > 0, `Route ${route} rendered an empty page.`);
+    assert.deepEqual(result.unnamedButtons, [], `Route ${route} has visible buttons without accessible names.`);
+    assert.deepEqual(result.unnamedFields, [], `Route ${route} has visible form fields without labels.`);
+    assert.deepEqual(result.emptyLinks, [], `Route ${route} has visible links without destinations.`);
     assert.ok(result.documentWidth <= result.viewportWidth, `Route ${route} overflows horizontally on desktop.`);
     if (result.navigation) {
       assert.equal(result.navigation.activeCount, 1, `Route ${route} must expose exactly one active primary navigation link.`);
