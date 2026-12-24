@@ -1,10 +1,11 @@
 "use client";
 
-export default function WorkspaceSidebar({ onNew, onSignOut }: {
+export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
   selected?: string | null;
   onSelect?: (id: string, url: string) => void;
   onNew?: () => void;
   onSignOut?: () => void;
+  accountEmail?: string | null;
 }) {
   return (
     <header className="tf-left tf-top-navigation">
@@ -19,6 +20,10 @@ export default function WorkspaceSidebar({ onNew, onSignOut }: {
       </nav>
       <div className="tf-top-actions">
         <a className="tf-top-new" href="/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>New test</a>
+        {accountEmail && <a className="tf-account-link" href="/settings/" title={accountEmail} aria-label={`Account settings for ${accountEmail}`}>
+          <span className="tf-account-avatar" aria-hidden="true">{accountEmail.slice(0, 1).toUpperCase()}</span>
+          <span className="tf-account-email">{accountEmail}</span>
+        </a>}
         {onSignOut && <button className="tf-top-signout" type="button" onClick={onSignOut}>Sign out</button>}
       </div>
     </header>
