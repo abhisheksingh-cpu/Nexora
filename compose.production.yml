@@ -9,7 +9,7 @@ services:
       LLM_PROVIDER: gemini
       GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY locally}
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
-      API_KEY: ${TESTFLOW_API_KEY:?Set a random application API key}
+      API_KEY: ${NEXORA_API_KEY:?Set a random application API key}
       LLM_CASSETTE_MODE: auto
       LLM_CASSETTE_PATH: ""
       ALLOW_PRIVATE_URLS: "false"
@@ -22,8 +22,8 @@ services:
       RUN_TIMEOUT_SECONDS: "300"
       AGENT_ENGINE: loop
       QUEUED_V1_DISPATCH_ENABLED: "true"
-      APP_BASE_URL: https://${TESTFLOW_HOST:?Set a hostname}
-      CORS_ORIGINS: https://${TESTFLOW_HOST}
+      APP_BASE_URL: https://${NEXORA_HOST:?Set a hostname}
+      CORS_ORIGINS: https://${NEXORA_HOST}
       DATA_DIR: /data
       DATABASE_URL: sqlite+aiosqlite:////data/nexora.db
       RATE_LIMIT_PER_MINUTE: "10"
@@ -44,7 +44,7 @@ services:
       - "80:80"
       - "443:443"
     environment:
-      TESTFLOW_HOST: ${TESTFLOW_HOST:?Set a hostname}
+      NEXORA_HOST: ${NEXORA_HOST:?Set a hostname}
       PILOT_PASSWORD_HASH: ${PILOT_PASSWORD_HASH:?Generate a Caddy password hash}
     volumes:
       - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
