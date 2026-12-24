@@ -1,5 +1,5 @@
 chrome.runtime.onMessage.addListener((message, sender) => {
-  if (message?.type !== "TESTFLOW_OBSERVED_EVENT" || !sender.tab?.id) return;
+  if (message?.type !== "NEXORA_OBSERVED_EVENT" || !sender.tab?.id) return;
   chrome.storage.local.get(["nexoraRecording", "nexoraEvents"], (state) => {
     if (!state.nexoraRecording) return;
     const events = Array.isArray(state.nexoraEvents) ? state.nexoraEvents : [];
