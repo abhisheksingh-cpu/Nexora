@@ -208,3 +208,23 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
  .tf-home-tool-card { min-height: 96px; }
  .tf-product-main { padding: 24px 16px !important; }
 }
+
+
+/* Product tools share the same full-width top navigation as the workspace. */
+.tf-product-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-rows: auto minmax(0, 1fr) !important;
+  min-height: 100dvh !important;
+  width: 100% !important;
+  background: #fff !important;
+}
+.tf-product-shell > .tf-top-navigation {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+}
+.tf-product-shell > .tf-product-main {
+  grid-column: 1 / -1 !important;
+  min-width: 0 !important;
+}
+.tf-settings-header { text-align: center !important; }
