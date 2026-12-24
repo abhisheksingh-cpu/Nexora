@@ -125,7 +125,7 @@ export default function Home() {
 
             {authError && <p role="alert">{authError}</p>}
             <div className="tf-home-composer">
-              <RunForm key={newSessionVersion} suggestedGoal={goal} onCreated={(runId) => { setSelectedRun(runId); void refresh(); }} />
+              <RunForm key={newSessionVersion} suggestedGoal={goal} demoMode={config.demo_mode} scenarios={config.scenarios} onCreated={(runId) => { setSelectedRun(runId); void refresh(); }} />
             </div>
 
             <section className="tf-home-tools" aria-label="Nexora tools">
