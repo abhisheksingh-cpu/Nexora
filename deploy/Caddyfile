@@ -1,4 +1,4 @@
-{$TESTFLOW_HOST} {
+{$NEXORA_HOST} {
     # Additional private-pilot gate, not a replacement for Nexora authentication.
     basic_auth {
         pilot {$PILOT_PASSWORD_HASH}
