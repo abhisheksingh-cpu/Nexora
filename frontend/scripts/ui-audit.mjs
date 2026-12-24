@@ -22,16 +22,24 @@ try {
   await page.route("**/api/config", route => route.fulfill({
     status: 200,
     contentType: "application/json",
-    body: JSON.stringify({ demo_mode: true, replay: false, scenarios: [] }),
+    body: JSON.stringify({ demo_mode: true, replay: true, scenarios: [
+      { id: "checkout", title: "Sign up and check out", description: "Complete a sample purchase in the practice shop.", goal: "Complete the sample checkout." },
+      { id: "healing", title: "Self-healing locators", description: "Watch the shop regenerate element ids and observe locator recovery.", goal: "Observe locator healing." },
+      { id: "broken", title: "Find a bug", description: "Detect the intentionally broken checkout flow.", goal: "Find the checkout defect." }
+    ] }),
   }));
-  await page.route("**/api/runs**", route => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: "[]",
-  }));
+  await page.route("**/api/runs**", route => route.request().method() === "POST"
+    ? route.fulfill({ status: 202, contentType: "application/json", body: JSON.stringify({ run_id: "0123456789abcdef0123456789abcdef", status: "queued" }) })
+    : route.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
 
   await page.goto(baseUrl, { waitUntil: "networkidle" });
-  await page.locator("#test-goal").waitFor({ state: "visible" });
+  await page.locator(".tf-demo-picker").waitFor({ state: "visible" });
+  assert.equal(await page.locator(".tf-demo-scenario").count(), 3, "Public demo must show all three supported scenarios.");
+  assert.equal(await page.locator("#test-goal").count(), 0, "Public demo must not show an unsupported free-form URL/goal form.");
+  await page.getByRole("button", { name: /Find a bug/ }).click();
+  assert.equal(await page.getByRole("button", { name: /Find a bug/ }).getAttribute("aria-pressed"), "true", "Scenario selection must be interactive.");
+  await page.getByRole("button", { name: /Sign up and check out/ }).click();
+  assert.equal(await page.getByRole("button", { name: /Sign up and check out/ }).getAttribute("aria-pressed"), "true", "The default scenario must be reselectable.");
   await page.screenshot({ path: new URL("nexora-desktop.png", outputDir).pathname, fullPage: true });
 
   const disabledControls = await page.locator("button:visible:disabled, a:visible[aria-disabled='true']").evaluateAll(nodes =>
