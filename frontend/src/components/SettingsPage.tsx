@@ -9,6 +9,7 @@ export default function SettingsPage() {
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -17,9 +18,13 @@ export default function SettingsPage() {
         if (!active) return;
         setFirstName(saved.profile.firstName || "");
         setLastName(saved.profile.lastName || "");
+        setLoadFailed(false);
       })
       .catch(() => {
-        if (active) setNotice("Sign in to load and save your workspace profile.");
+        if (active) {
+          setLoadFailed(true);
+          setNotice("Could not load your profile. Check your connection or sign-in, then retry.");
+        }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
@@ -68,7 +73,8 @@ export default function SettingsPage() {
             </div>
             <div className="tf-settings-footer">
               <p role="status" aria-live="polite">{loading ? "Loading profile…" : notice}</p>
-              <button className="tf-settings-primary" type="button" onClick={() => void saveProfile()} disabled={loading || saving}>
+              {loadFailed && <button className="tf-settings-retry" type="button" onClick={() => window.location.reload()} disabled={loading || saving}>Retry</button>}
+              <button className="tf-settings-primary" type="button" onClick={() => void saveProfile()} disabled={loading || saving || loadFailed}>
                 {saving ? "Saving…" : "Save changes"}
               </button>
             </div>
