@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+frontend/*.tsbuildinfo
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+credentials.json
+*auth-state*
+*auth_state*
+*storage-state*
+*storage_state*
+
+# Local state, data, logs, and generated artifacts
+data/
+backend/data/
+logs/
+.local-data/
+browser-sessions/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.zip
+*.tar.gz
+
+# Build outputs
+frontend/artifacts/

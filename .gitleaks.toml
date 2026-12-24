@@ -1,0 +1,10 @@
+[allowlist]
+description = "PATCH_MANIFEST.json in the legacy initial commit stores SHA-256 file digests, not credentials. Scope this exception to exact 64-character lowercase hex digests in that one manifest."
+condition = "AND"
+regexTarget = "secret"
+paths = [
+  '''^PATCH_MANIFEST\.json$''',
+]
+regexes = [
+  '''^[a-f0-9]{64}$''',
+]

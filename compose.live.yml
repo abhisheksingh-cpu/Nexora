@@ -1,0 +1,34 @@
+services:
+  nexora:
+    build: .
+    ports:
+      - "127.0.0.1:7860:7860"
+    environment:
+      DEMO_MODE: "false"
+      LLM_PROVIDER: gemini
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Set GEMINI_API_KEY}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+      API_KEY: ${TESTFLOW_API_KEY:?Set a separate random TESTFLOW_API_KEY}
+      LLM_CASSETTE_PATH: ""
+      LLM_CASSETTE_MODE: auto
+      LLM_REPLAY_DELAY_SECONDS: "0"
+      ALLOW_PRIVATE_URLS: "false"
+      REQUIRE_APPROVAL: "true"
+      AGENT_ENGINE: loop
+      QUEUED_V1_DISPATCH_ENABLED: "true"
+      MAX_CONCURRENT_RUNS: "1"
+      MAX_ACTIONS_PER_CALL: "2"
+      RUN_TIMEOUT_SECONDS: "300"
+      USE_VISION: "true"
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:7860}
+      APP_BASE_URL: ${PUBLIC_ORIGIN:-http://localhost:7860}
+      DATA_DIR: /data
+      DATABASE_URL: sqlite+aiosqlite:////data/nexora.db
+    volumes:
+      - nexora-data:/data
+    shm_size: 512mb
+    mem_limit: 3g
+    cpus: 3
+    restart: unless-stopped
+volumes:
+  nexora-data:
