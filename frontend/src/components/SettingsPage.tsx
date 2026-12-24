@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { createRun, fetchAccountPreferences, saveAccountPreferences } from "@/lib/api";
 
 type Section = "Profile" | "Repositories" | "PR testing";
@@ -89,7 +90,7 @@ export default function SettingsPage() {
     } finally { setTestingPr(null); }
   }
 
-  const row = (title: string, detail: string, control: React.ReactNode) => (
+  const row = (title: string, detail: string, control: ReactNode) => (
     <div className="tf-setting-row"><div className="tf-setting-copy"><b>{title}</b>{detail && <p>{detail}</p>}</div><div className="tf-setting-control">{control}</div></div>
   );
 
