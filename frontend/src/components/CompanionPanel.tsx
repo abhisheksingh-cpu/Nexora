@@ -157,8 +157,7 @@ export default function CompanionPanel({ onCreated, selectedTest, runState }: {
   return (
     <section className="companion-shell overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-none">
       <div className="companion-hero relative overflow-hidden px-5 pb-5 pt-5 text-neutral-950">
-        <div className="relative z-10 flex items-center gap-4">
-          <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-950 text-lg font-black text-white">N</span>
+        <div className="relative z-10 flex items-center">
           <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-neutral-500">Browser QA workspace</p><h2 className="mt-1 text-xl font-extrabold tracking-tight">Nexora assistant</h2><p className="mt-1 text-xs text-neutral-500">Plan, explore, and verify user journeys.</p></div>
         </div>
         <p className="relative z-10 mt-3 max-w-md text-sm leading-relaxed text-neutral-600">Tell me what’s on your mind or what you’re building. I’ll help you think it through, then we can test it together.</p>
@@ -168,7 +167,6 @@ export default function CompanionPanel({ onCreated, selectedTest, runState }: {
         <div className="companion-chat max-h-64 space-y-3 overflow-y-auto pr-1" aria-live="polite" aria-label="Conversation with Nexora">
           {messages.slice(-10).map((message, index) => (
             <div key={`${index}-${message.text.slice(0, 18)}`} className={`flex items-end gap-2 ${message.role === "user" ? "justify-end" : "justify-start"}`}>
-              {message.role === "assistant" && <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-950 text-[10px] font-black text-white">N</span>}
               <div className={message.role === "user" ? "chat-bubble chat-user max-w-[88%]" : "chat-bubble chat-assistant chat-markdown max-w-[92%]"}>
                 {message.role === "assistant" ? <ReactMarkdown remarkPlugins={[remarkGfm]} components={{ a: ({ href, children }) => <a href={href} target="_blank" rel="noreferrer">{children}</a> }}>{message.text}</ReactMarkdown> : message.text}
               </div>
