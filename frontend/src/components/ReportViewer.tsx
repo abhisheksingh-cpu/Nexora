@@ -8,7 +8,7 @@ export default function ReportViewer({ markdown }: { markdown: string }) {
   return (
     <section className="report-shell" aria-label="Run report">
       <div className="report-heading">
-        <span>TESTFLOW · RUN REPORT</span>
+        <span>NEXORA · RUN REPORT</span>
         <span>Execution details</span>
       </div>
       <div className="report-content">
