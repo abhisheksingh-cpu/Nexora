@@ -76,9 +76,15 @@ try {
       const box = document.querySelector(".tf-home-content").getBoundingClientRect();
       return { x: box.x, right: box.right, width: box.width };
     })(),
+    navigation: [...document.querySelectorAll(".tf-top-links .tf-top-link")].map(link => {
+      const box = link.getBoundingClientRect();
+      return { label: link.textContent.trim(), left: box.left, right: box.right };
+    }),
   }));
   assert.ok(mobile.documentWidth <= mobile.viewportWidth, "Mobile layout must not overflow horizontally.");
   assert.ok(mobile.content.x >= 0 && mobile.content.right <= mobile.viewportWidth, "Mobile content must stay inside the viewport.");
+  assert.equal(mobile.navigation.length, 5, "All five primary navigation links must render on mobile.");
+  assert.ok(mobile.navigation.every(link => link.left >= 0 && link.right <= mobile.viewportWidth), "Every mobile navigation link must be visible without clipping.");
 
   const authPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
   const authErrors = [];
@@ -127,13 +133,26 @@ try {
       viewportWidth: document.documentElement.clientWidth,
       documentWidth: document.documentElement.scrollWidth,
       mainCount: document.querySelectorAll("main").length,
-      background: getComputedStyle(document.body).backgroundColor
+      background: getComputedStyle(document.body).backgroundColor,
+      navigation: (() => {
+        const nav = document.querySelector(".tf-top-navigation");
+        const main = document.querySelector(".tf-product-main");
+        if (!nav || !main) return null;
+        const navBox = nav.getBoundingClientRect();
+        const mainBox = main.getBoundingClientRect();
+        return { width: navBox.width, bottom: navBox.bottom, mainTop: mainBox.top };
+      })()
     }));
     assert.ok(response, `Route ${route} did not return a response.`);
     assert.equal(response.status(), 200, `Route ${route} returned HTTP ${response.status()}.`);
     assert.ok(result.mainCount >= 1, `Route ${route} is missing a main landmark.`);
     assert.ok(result.bodyText.length > 0, `Route ${route} rendered an empty page.`);
     assert.ok(result.documentWidth <= result.viewportWidth, `Route ${route} overflows horizontally on desktop.`);
+    if (["/pocket/", "/twin/"].includes(route)) {
+      assert.ok(result.navigation, `Route ${route} is missing product navigation.`);
+      assert.ok(Math.abs(result.navigation.width - result.viewportWidth) <= 1, `Route ${route} navigation must span the viewport.`);
+      assert.ok(result.navigation.bottom <= result.navigation.mainTop + 1, `Route ${route} content must start below the navigation.`);
+    }
     if (["/settings/", "/pocket/", "/twin/"].includes(route)) {
       await page.screenshot({ path: new URL(`nexora-${route.replaceAll("/", "")}.png`, outputDir).pathname, fullPage: true });
     }
