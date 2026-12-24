@@ -44,6 +44,7 @@ export default function SettingsPage() {
   return (
     <main className="tf-settings-layout">
       <section className="tf-settings-main">
+        <div className="tf-settings-topbar"><a href="/" className="tf-settings-wordmark">Nexora</a><a href="/">Workspace</a></div>
         <div className="tf-settings-content">
           <header className="tf-settings-header">
             <p className="tf-settings-eyebrow">NEXORA / ACCOUNT</p>
