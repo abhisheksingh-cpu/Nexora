@@ -128,6 +128,14 @@ export default function Home() {
               <RunForm key={newSessionVersion} suggestedGoal={goal} onCreated={(runId) => { setSelectedRun(runId); void refresh(); }} />
             </div>
 
+            <section className="tf-home-tools" aria-label="Nexora tools">
+              <div className="tf-home-tools-heading"><span className="tf-section-kicker">MORE WAYS TO TEST</span><h2>One workspace. More coverage.</h2><p>Continue testing from your phone or compare a proposed UI change before it ships.</p></div>
+              <div className="tf-home-tools-grid">
+                <a className="tf-home-tool-card" href="/pocket/"><span className="tf-home-tool-icon" aria-hidden="true">↗</span><span><b>PocketQA</b><small>Pair your phone, monitor runs, review screenshots and manage approvals.</small></span><span className="tf-home-tool-arrow" aria-hidden="true">→</span></a>
+                <a className="tf-home-tool-card" href="/twin/"><span className="tf-home-tool-icon" aria-hidden="true">⇄</span><span><b>UI comparison</b><small>Run the same journey against original and proposed interfaces.</small></span><span className="tf-home-tool-arrow" aria-hidden="true">→</span></a>
+              </div>
+            </section>
+
             <section className="tf-recent-executions" aria-labelledby="tf-recent-heading">
               <div className="tf-recent-heading">
                 <div><span className="tf-section-kicker">WORKSPACE ACTIVITY</span><h2 id="tf-recent-heading">Recent executions</h2></div>
