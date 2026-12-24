@@ -80,7 +80,44 @@ try {
   assert.ok(mobile.documentWidth <= mobile.viewportWidth, "Mobile layout must not overflow horizontally.");
   assert.ok(mobile.content.x >= 0 && mobile.content.right <= mobile.viewportWidth, "Mobile content must stay inside the viewport.");
 
-  console.log(JSON.stringify({ desktop: boxes, mobile, screenshots: ["nexora-desktop.png", "nexora-mobile.png"], disabledControls }, null, 2));
+  const routes = [
+    "/", "/runs/", "/settings/", "/pocket/", "/twin/", "/remote/",
+    "/analytics/", "/assistant/", "/contracts/", "/credentials/",
+    "/evidence/", "/explore/", "/findings/", "/pull-requests/",
+    "/schedules/", "/test-cases/"
+  ];
+  const routeResults = [];
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+  for (const route of routes) {
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    const response = await page.goto(new URL(route, baseUrl).toString(), { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(250);
+    const result = await page.evaluate(() => ({
+      title: document.title,
+      bodyText: (document.body.innerText || "").trim().slice(0, 180),
+      viewportWidth: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth,
+      mainCount: document.querySelectorAll("main").length,
+      background: getComputedStyle(document.body).backgroundColor
+    }));
+    assert.ok(response && response.status() < 500, `Route ${route} returned a server error.`);
+    assert.ok(result.bodyText.length > 0, `Route ${route} rendered an empty page.`);
+    assert.ok(result.documentWidth <= result.viewportWidth, `Route ${route} overflows horizontally on desktop.`);
+    if (["/settings/", "/pocket/", "/twin/"].includes(route)) {
+      await page.screenshot({ path: new URL(`nexora-${route.replaceAll("/", "")}.png`, outputDir).pathname, fullPage: true });
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(100);
+    const mobile = await page.evaluate(() => ({
+      viewportWidth: document.documentElement.clientWidth,
+      documentWidth: document.documentElement.scrollWidth
+    }));
+    assert.ok(mobile.documentWidth <= mobile.viewportWidth, `Route ${route} overflows horizontally on mobile.`);
+    routeResults.push({ route, status: response.status(), desktopWidth: result.documentWidth, mobileWidth: mobile.documentWidth, mainCount: result.mainCount });
+  }
+  assert.deepEqual(pageErrors, [], `Unhandled browser errors: ${pageErrors.join("; ")}`);
+  console.log(JSON.stringify({ desktop: boxes, mobile, routes: routeResults, pageErrors, screenshots: ["nexora-desktop.png", "nexora-mobile.png", "nexora-settings.png", "nexora-pocket.png", "nexora-twin.png"], disabledControls }, null, 2));
 } finally {
   await browser.close();
 }
