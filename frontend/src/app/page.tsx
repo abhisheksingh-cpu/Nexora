@@ -139,7 +139,7 @@ export default function Home() {
             <section className="tf-recent-executions" aria-labelledby="tf-recent-heading">
               <div className="tf-recent-heading">
                 <div><span className="tf-section-kicker">WORKSPACE ACTIVITY</span><h2 id="tf-recent-heading">Recent executions</h2></div>
-                <a href="/runs/">View all runs <span aria-hidden="true">→</span></a>
+                <a className="tf-view-all-runs" href="/runs/">View all runs <span aria-hidden="true">→</span></a>
               </div>
               {runs.length ? (
                 <div className="tf-recent-list">
