@@ -111,7 +111,8 @@ export default function Home() {
       <WorkspaceSidebar selected={selectedRun}
         onNew={() => { setSelectedRun(null); setGoal(""); setUrl(""); setNewSessionVersion(value => value + 1); }}
         onSelect={(id, target) => { setSelectedRun(id); setUrl(target); setGoal(""); }}
-        onSignOut={account ? () => void signOut() : undefined} />
+        onSignOut={account ? () => void signOut() : undefined}
+        accountEmail={account?.user.email ?? null} />
 
       <section className={selectedRun ? "tf-center tf-run-mode" : "tf-center tf-home-mode"}>
         {!selectedRun ? (
