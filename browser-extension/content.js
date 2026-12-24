@@ -33,7 +33,7 @@
 
   const emit = (kind, element) => {
     chrome.runtime.sendMessage({
-      type: "TESTFLOW_OBSERVED_EVENT",
+      type: "NEXORA_OBSERVED_EVENT",
       event: {
         kind,
         url: cleanUrl(),
@@ -62,7 +62,7 @@
   window.addEventListener("pageshow", () => emit("navigate", null), { once: true });
 
   chrome.runtime.onMessage.addListener((message) => {
-    if (message?.type === "TESTFLOW_STOP_OBSERVING") {
+    if (message?.type === "NEXORA_STOP_OBSERVING") {
       document.removeEventListener("click", onClick, true);
       document.removeEventListener("submit", onSubmit, true);
     }
