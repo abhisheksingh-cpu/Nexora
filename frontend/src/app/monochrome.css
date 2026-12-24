@@ -730,3 +730,42 @@ button:disabled { cursor: not-allowed !important; opacity: .55 !important; }
   .tf-recent-heading { flex-wrap:wrap !important; }
   .tf-recent-heading > div { flex:1 1 100%; }
 }
+
+
+/* Test history: restore a dedicated, readable page within the current top-nav shell. */
+.tf-secondary-page { display:block !important; min-height:100dvh !important; height:100dvh !important; overflow:auto !important; background:#fff !important; }
+.tf-secondary-page > .tf-center { display:block !important; height:auto !important; min-height:calc(100dvh - 64px) !important; overflow:visible !important; border:0 !important; }
+.tf-secondary-page .tf-secondary-content { width:min(1120px, calc(100% - 48px)) !important; margin:0 auto !important; padding:44px 0 72px !important; }
+.nx-runs-page { width:100%; min-width:0; color:#111; }
+.nx-runs-header { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin:0 0 28px; padding:0 0 22px; border-bottom:1px solid #dedede; }
+.nx-runs-header h1 { margin:5px 0 7px; color:#111; font-size:34px; line-height:1.1; letter-spacing:-.04em; }
+.nx-runs-header p { margin:0; color:#666; }
+.nx-runs-new { display:inline-flex; align-items:center; gap:14px; flex:0 0 auto; padding:10px 14px; border:1px solid #111; border-radius:7px; background:#111; color:#fff !important; text-decoration:none; font-weight:600; }
+.nx-runs-toolbar { display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:12px; border:1px solid #dedede; border-radius:9px; background:#fafafa; }
+.nx-runs-toolbar input { flex:1; min-width:140px; height:40px; padding:8px 12px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+.nx-runs-toolbar label { display:flex; align-items:center; gap:8px; color:#555; white-space:nowrap; }
+.nx-runs-toolbar select { min-width:120px; height:40px; padding:6px 10px; border:1px solid #ccc; border-radius:6px; background:#fff; }
+.nx-runs-toolbar button { min-height:40px; padding:7px 14px; border:1px solid #bbb; border-radius:6px; background:#fff; }
+.nx-runs-list { display:grid; gap:8px; }
+.nx-runs-list .tf-session-session-row { display:grid; grid-template-columns:34px minmax(0,1fr) auto auto auto; align-items:center; gap:14px; width:100%; min-height:78px; padding:13px 16px; border:1px solid #e1e1e1; border-radius:8px; background:#fff; text-align:left; }
+.nx-runs-list .tf-session-session-row:hover,.nx-runs-list .tf-session-session-row.selected { border-color:#888; background:#fafafa; }
+.nx-runs-list .tf-session-session-description { min-width:0; }
+.nx-runs-list .tf-session-session-description b,.nx-runs-list .tf-session-session-description small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.nx-runs-list .tf-session-session-description b { color:#111; font-weight:650; }
+.nx-runs-list .tf-session-session-description small { margin-top:4px; color:#666; }
+.nx-runs-list .tf-session-session-kind,.nx-runs-list .tf-session-session-time { color:#666; font-size:12px; white-space:nowrap; }
+.nx-runs-empty { margin-top:14px; padding:44px 20px; border:1px dashed #ccc; border-radius:9px; color:#555; text-align:center; background:#fafafa; }
+.nx-runs-detail { margin-top:24px; padding:20px; border:1px solid #dedede; border-radius:10px; background:#fff; }
+.nx-runs-detail .tf-session-selected-run-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+.nx-runs-detail h2 { margin:0; font-size:18px; }
+@media(max-width:700px) {
+ .tf-secondary-page .tf-secondary-content { width:calc(100% - 28px) !important; padding:26px 0 48px !important; }
+ .nx-runs-header { align-items:flex-start; flex-direction:column; }
+ .nx-runs-header h1 { font-size:29px; }
+ .nx-runs-toolbar { align-items:stretch; flex-wrap:wrap; }
+ .nx-runs-toolbar input { flex-basis:100%; }
+ .nx-runs-list .tf-session-session-row { grid-template-columns:26px minmax(0,1fr) auto; gap:9px; }
+ .nx-runs-list .tf-session-session-kind { display:none; }
+ .nx-runs-list .tf-session-session-time { grid-column:2; }
+ .nx-runs-detail { padding:14px; }
+}
