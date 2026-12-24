@@ -16,7 +16,7 @@ export default function AuthScreen(props: Props) {
   return <main className="tf-auth-screen">
     <div className="tf-auth-layout">
       <section className="tf-auth-story" aria-label="About Nexora">
-        <a href="/" className="tf-auth-wordmark"><img src="/nexora-mark.svg" width="26" height="26" alt="" /><span>nexora</span></a>
+        <a href="/" className="tf-auth-wordmark"><span>nexora</span></a>
         <div className="tf-auth-story-copy">
           <span className="tf-auth-kicker">YOUR BROWSER QA WORKSPACE</span>
           <h1>Less guesswork.<br />More evidence.</h1>
