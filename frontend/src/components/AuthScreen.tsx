@@ -16,7 +16,7 @@ export default function AuthScreen(props: Props) {
   return <main className="tf-auth-screen">
     <div className="tf-auth-layout">
       <section className="tf-auth-story" aria-label="About Nexora">
-        <a href="/" className="tf-auth-wordmark"><span>nexora</span></a>
+        <a href="/" className="tf-auth-wordmark"><span>Nexora</span></a>
         <div className="tf-auth-story-copy">
           <span className="tf-auth-kicker">YOUR BROWSER QA WORKSPACE</span>
           <h1>Less guesswork.<br />More evidence.</h1>
@@ -33,7 +33,7 @@ export default function AuthScreen(props: Props) {
         <form onSubmit={props.onSubmit} aria-busy={props.busy}>
           {register && <label htmlFor="tf-account-workspace">Workspace name<input id="tf-account-workspace" name="workspace" required maxLength={100} disabled={props.busy} value={props.workspaceName} onChange={event => props.onWorkspace(event.target.value)} placeholder="Your team or project" /></label>}
           <label htmlFor="tf-account-email">Email address<input id="tf-account-email" name="email" type="email" autoComplete="email" required maxLength={320} disabled={props.busy} value={props.email} onChange={event => props.onEmail(event.target.value)} placeholder="you@example.com" /></label>
-          <label htmlFor="tf-account-password">Password<div className="tf-auth-password"><input id="tf-account-password" aria-label="Password" name="password" type={showPassword ? "text" : "password"} autoComplete={register ? "new-password" : "current-password"} minLength={12} maxLength={256} required disabled={props.busy} value={props.password} onChange={event => props.onPassword(event.target.value)} aria-describedby={register ? "tf-password-help" : undefined} /><button type="button" disabled={props.busy} onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? "Hide" : "Show"}</button></div></label>
+          <label htmlFor="tf-account-password">Password<div className="tf-auth-password"><input id="tf-account-password" aria-label="Password" name="password" type={showPassword ? "text" : "password"} autoComplete={register ? "new-password" : "current-password"} minLength={register ? 12 : undefined} maxLength={256} required disabled={props.busy} value={props.password} onChange={event => props.onPassword(event.target.value)} aria-describedby={register ? "tf-password-help" : undefined} /><button type="button" disabled={props.busy} onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>{showPassword ? "Hide" : "Show"}</button></div></label>
           {register && <small id="tf-password-help" className="tf-auth-password-help">Use at least 12 characters. Choose a password you do not use elsewhere.</small>}
           {props.error && <div className="tf-auth-form-error" role="alert">{props.error}</div>}
           <button className="tf-auth-submit" type="submit" disabled={props.busy}>{props.busy ? (register ? "Creating workspace…" : "Signing in…") : (register ? "Create workspace" : "Sign in")}<span aria-hidden="true">→</span></button>
