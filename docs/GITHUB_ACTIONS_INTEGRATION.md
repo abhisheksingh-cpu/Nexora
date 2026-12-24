@@ -6,8 +6,8 @@ Nexora can run an existing saved test suite from GitHub Actions and make its res
 
 1. Merge this repository's `.github/workflows/nexora-regression.yml` workflow into the branch that should run it.
 2. In the GitHub repository, open **Settings → Secrets and variables → Actions** and add:
-   - `TESTFLOW_BASE_URL`: your backend origin, e.g. `https://your-nexora-service.example` (no trailing slash).
-   - `TESTFLOW_API_KEY`: the Nexora API key. Store it as a GitHub secret; never commit it.
+   - `NEXORA_BASE_URL`: your backend origin, e.g. `https://your-nexora-service.example` (no trailing slash).
+   - `NEXORA_API_KEY`: the Nexora API key. Store it as a GitHub secret; never commit it.
 3. Create saved tests and a suite in Nexora. Copy the suite ID from the suite API/UI.
 4. Open **Actions → Nexora regression suite → Run workflow**, enter the 32-character suite ID, and run it.
 
@@ -24,8 +24,8 @@ jobs:
     with:
       suite_id: YOUR_32_CHARACTER_SUITE_ID
     secrets:
-      TESTFLOW_BASE_URL: ${{ secrets.TESTFLOW_BASE_URL }}
-      TESTFLOW_API_KEY: ${{ secrets.TESTFLOW_API_KEY }}
+      NEXORA_BASE_URL: ${{ secrets.NEXORA_BASE_URL }}
+      NEXORA_API_KEY: ${{ secrets.NEXORA_API_KEY }}
 ```
 
 ## Visual regression UI
