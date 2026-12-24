@@ -228,3 +228,29 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
   min-width: 0 !important;
 }
 .tf-settings-header { text-align: center !important; }
+
+
+/* Normalize semantic utility colors so every state remains legible in grayscale. */
+[class*="bg-red-"], [class*="bg-green-"], [class*="bg-amber-"],
+[class*="bg-yellow-"], [class*="bg-orange-"], [class*="bg-blue-"],
+[class*="bg-indigo-"], [class*="bg-purple-"], [class*="bg-violet-"],
+[class*="bg-teal-"], [class*="bg-emerald-"], [class*="bg-cyan-"] {
+  background-color: #f1f1f1 !important;
+}
+[class*="text-red-"], [class*="text-green-"], [class*="text-amber-"],
+[class*="text-yellow-"], [class*="text-orange-"], [class*="text-blue-"],
+[class*="text-indigo-"], [class*="text-purple-"], [class*="text-violet-"],
+[class*="text-teal-"], [class*="text-emerald-"], [class*="text-cyan-"] {
+  color: #333 !important;
+}
+[class*="border-red-"], [class*="border-green-"], [class*="border-amber-"],
+[class*="border-yellow-"], [class*="border-orange-"], [class*="border-blue-"],
+[class*="border-indigo-"], [class*="border-purple-"], [class*="border-violet-"],
+[class*="border-teal-"], [class*="border-emerald-"], [class*="border-cyan-"] {
+  border-color: #bdbdbd !important;
+}
+[class*="ring-red-"], [class*="ring-green-"], [class*="ring-amber-"],
+[class*="ring-yellow-"], [class*="ring-orange-"], [class*="ring-blue-"],
+[class*="ring-indigo-"], [class*="ring-purple-"], [class*="ring-violet-"] {
+  --tw-ring-color: #bdbdbd !important;
+}
