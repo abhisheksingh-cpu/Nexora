@@ -108,9 +108,9 @@ class Coordinator:
 
 
 async def main(args):
-    key = os.environ.get("TESTFLOW_API_KEY")
+    key = os.environ.get("NEXORA_API_KEY")
     if not key:
-        raise SystemExit("Set TESTFLOW_API_KEY to the backend API_KEY; never use the Gemini key here")
+        raise SystemExit("Set NEXORA_API_KEY to the backend API_KEY; never use the Gemini key here")
     async with httpx.AsyncClient(base_url=args.api, headers={"X-API-Key": key}, timeout=40) as api:
         coordinator = Coordinator(api, workers=args.workers, deadline_seconds=args.seconds, output=args.output)
         results = await coordinator.run(args.url, args.area)
