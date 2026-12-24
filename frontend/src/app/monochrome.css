@@ -357,3 +357,45 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
   .tf-auth-story-foot { display: none !important; }
   .tf-auth-form-panel { padding: 30px 24px 38px !important; }
 }
+
+
+/* Guided replay demo: three explicit, honest choices instead of an unsupported free-form URL. */
+.tf-demo-picker { display: grid !important; gap: 16px !important; }
+.tf-demo-intro { display: flex !important; align-items: end !important; justify-content: space-between !important; gap: 20px !important; }
+.tf-demo-label { color: #666 !important; font-size: 10px !important; font-weight: 700 !important; letter-spacing: .1em !important; }
+.tf-demo-intro h2 { margin: 5px 0 0 !important; color: #111 !important; font-size: 19px !important; letter-spacing: -.025em !important; }
+.tf-demo-intro > p { max-width: 340px; margin: 0 !important; color: #666 !important; font-size: 12px !important; line-height: 1.55 !important; }
+.tf-demo-scenarios { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+.tf-demo-scenario {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 136px !important;
+  padding: 15px !important;
+  border: 1px solid #dedede !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #111 !important;
+  text-align: left !important;
+  white-space: normal !important;
+}
+.tf-demo-scenario[aria-pressed="true"] { border: 2px solid #111 !important; padding: 14px !important; background: #f6f6f6 !important; }
+.tf-demo-scenario b { padding-right: 22px; font-size: 13px !important; font-weight: 700 !important; }
+.tf-demo-scenario > span:last-child { color: #666 !important; font-size: 11px !important; font-weight: 400 !important; line-height: 1.5 !important; }
+.tf-demo-scenario-check { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 19px; height: 19px; border: 1px solid #bbb; border-radius: 50%; color: #fff !important; background: #fff; font-size: 11px; }
+.tf-demo-scenario[aria-pressed="true"] .tf-demo-scenario-check { border-color: #111; color: #fff !important; background: #111; }
+.tf-demo-empty { grid-column: 1 / -1; color: #555 !important; font-size: 13px; }
+.tf-demo-actions { display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 16px !important; }
+.tf-demo-run { min-height: 42px !important; padding: 10px 16px !important; border: 1px solid #111 !important; border-radius: 7px !important; background: #111 !important; color: #fff !important; font-size: 12px !important; font-weight: 700 !important; }
+.tf-demo-run:hover:not(:disabled) { background: #333 !important; }
+.tf-demo-actions > p { margin: 0 !important; color: #777 !important; font-size: 10px !important; text-align: right !important; }
+@media (max-width: 760px) {
+  .tf-demo-intro { align-items: flex-start !important; flex-direction: column !important; gap: 6px !important; }
+  .tf-demo-scenarios { grid-template-columns: minmax(0, 1fr) !important; }
+  .tf-demo-scenario { min-height: 92px !important; }
+  .tf-demo-actions { align-items: stretch !important; flex-direction: column !important; gap: 8px !important; }
+  .tf-demo-actions > p { text-align: left !important; }
+}
