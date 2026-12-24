@@ -108,10 +108,17 @@ try {
   await authPage.locator("#tf-account-heading").waitFor({ state: "visible" });
   await authPage.screenshot({ path: new URL("nexora-auth-desktop.png", outputDir).pathname, fullPage: true });
   await authPage.getByLabel("Email address").fill("qa@example.com");
+  await authPage.locator("#tf-account-password").fill("shortpass");
+  assert.equal(await authPage.locator("#tf-account-password").evaluate(input => input.checkValidity()), true, "Sign-in must not impose the registration-only 12-character password minimum.");
   await authPage.getByRole("button", { name: "Show password" }).click();
   assert.equal(await authPage.locator("#tf-account-password").getAttribute("type"), "text", "Password visibility toggle must work.");
   await authPage.getByRole("button", { name: "Hide password" }).click();
   assert.equal(await authPage.locator("#tf-account-password").getAttribute("type"), "password", "Password visibility toggle must restore masking.");
+  await authPage.getByRole("button", { name: "Create a workspace" }).click();
+  await authPage.locator("#tf-account-password").fill("shortpass");
+  assert.equal(await authPage.locator("#tf-account-password").evaluate(input => input.checkValidity()), false, "Registration must enforce the 12-character password minimum.");
+  await authPage.locator("#tf-account-password").fill("a-secure-password");
+  assert.equal(await authPage.locator("#tf-account-password").evaluate(input => input.checkValidity()), true, "A compliant registration password must pass native validation.");
   await authPage.setViewportSize({ width: 390, height: 844 });
   const authMobile = await authPage.evaluate(() => ({
     viewportWidth: document.documentElement.clientWidth,
@@ -121,6 +128,28 @@ try {
   await authPage.screenshot({ path: new URL("nexora-auth-mobile.png", outputDir).pathname, fullPage: true });
   assert.deepEqual(authErrors, [], `Authentication browser errors: ${authErrors.join("; ")}`);
   await authPage.close();
+
+  const settingsPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let preferenceReads = 0;
+  await settingsPage.route("**/api/auth/preferences", route => {
+    if (route.request().method() === "GET") {
+      preferenceReads += 1;
+      return route.fulfill(preferenceReads === 1
+        ? { status: 503, contentType: "application/json", body: JSON.stringify({ detail: "Temporary service issue" }) }
+        : { status: 200, contentType: "application/json", body: JSON.stringify({ profile: { firstName: "QA", lastName: "User" }, preferences: { toggles: {}, selects: {} } }) });
+    }
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ saved: true }) });
+  });
+  await settingsPage.goto(new URL("/settings/", baseUrl).toString(), { waitUntil: "domcontentloaded" });
+  await settingsPage.getByRole("status").filter({ hasText: "Could not load your profile" }).waitFor({ state: "visible" });
+  assert.equal(await settingsPage.getByRole("button", { name: "Save changes" }).isDisabled(), true, "Saving must be disabled when profile data failed to load.");
+  await settingsPage.getByRole("button", { name: "Retry" }).click();
+  await settingsPage.getByDisplayValue("QA").waitFor({ state: "visible" });
+  assert.equal(await settingsPage.getByRole("button", { name: "Save changes" }).isDisabled(), false, "Saving must become available after a successful profile retry.");
+  await settingsPage.getByLabel("First name").fill("Nexora");
+  await settingsPage.getByRole("button", { name: "Save changes" }).click();
+  await settingsPage.getByRole("status").filter({ hasText: "Profile saved." }).waitFor({ state: "visible" });
+  await settingsPage.close();
 
   const routes = [
     "/", "/runs/", "/settings/", "/pocket/", "/twin/", "/remote/",
