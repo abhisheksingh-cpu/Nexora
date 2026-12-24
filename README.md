@@ -54,4 +54,4 @@ This repository is a clean-history Nexora source snapshot. Run the test suites a
 
 ## License and third-party components
 
-No blanket repository license is asserted here. Review dependency and component-level notices before redistribution.
+Original Nexora project material is licensed under the MIT License; see [`LICENSE`](LICENSE). Third-party dependencies, fonts, and other bundled components remain under their respective licences and notices. The MIT License does not grant rights to third-party material. See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md); a complete dependency licence report and file-by-file provenance review remain outstanding.
