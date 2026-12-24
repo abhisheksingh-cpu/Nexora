@@ -16,6 +16,8 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
       <nav className="tf-top-links" aria-label="Primary navigation">
         <a href="/" className="tf-top-link">Workspace</a>
         <a href="/runs/" className="tf-top-link">Test history</a>
+        <a href="/pocket/" className="tf-top-link">PocketQA</a>
+        <a href="/twin/" className="tf-top-link">Compare</a>
         <a href="/settings/" className="tf-top-link">Settings</a>
       </nav>
       <div className="tf-top-actions">
