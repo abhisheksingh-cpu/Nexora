@@ -73,7 +73,7 @@ export default function SettingsPanel({ account, onBack, onSignOut, onAccountUpd
   return <main className="settings-page">
     <header className="settings-topbar">
       <button type="button" onClick={onBack} className="settings-back">← Back to workspace</button>
-      <div><p className="settings-kicker">TESTFLOW / PREFERENCES</p><h1>Settings</h1></div>
+      <div><p className="settings-kicker">NEXORA / PREFERENCES</p><h1>Settings</h1></div>
       <button type="button" onClick={onSignOut} className="settings-signout">Sign out</button>
     </header>
     <div className="settings-layout">
