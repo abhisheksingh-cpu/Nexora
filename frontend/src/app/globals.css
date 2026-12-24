@@ -1230,3 +1230,98 @@ button,input,textarea,select { font-family:inherit; }
   .tf-top-navigation .tf-brand { margin-bottom: 8px; }
   .tf-top-navigation .tf-top-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
+/* PocketQA + Nexora Twin: structured product surfaces */
+.nx-product-page {
+  width: min(1180px, calc(100% - 64px));
+  max-width: 1180px !important;
+  height: 100dvh;
+  margin: 0 auto;
+  padding: 42px 0 64px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #20211f;
+}
+.nx-page-header {
+  display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+  padding:0 0 25px; border-bottom:1px solid #deded8;
+}
+.nx-page-header-copy { min-width:0; }
+.nx-page-kicker,.nx-panel-kicker {
+  display:block; margin:0 0 9px; color:#777970; font-size:10px;
+  font-weight:750; letter-spacing:.13em; text-transform:uppercase;
+}
+.nx-page-header h1 { margin:0!important; color:#171815; font-size:34px!important; font-weight:720!important; letter-spacing:-.045em; line-height:1.1; }
+.nx-page-header-copy>p { max-width:660px; margin:10px 0 0; color:#70716a; font-size:14px; line-height:1.65; }
+.nx-header-tag { display:inline-flex; align-items:center; gap:8px; flex:0 0 auto; padding:8px 11px; border:1px solid #deded8; border-radius:6px; background:#fafaf8; color:#55564f; font-size:10px; font-weight:650; letter-spacing:.04em; }
+.nx-live-dot { width:7px; height:7px; border-radius:50%; background:#6c8d58; }
+.nx-feature-strip { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:22px 0 24px; border:1px solid #e3e3dd; border-radius:8px; background:#fbfbf9; }
+.nx-feature-strip>div { display:flex; align-items:center; gap:12px; min-height:58px; padding:12px 17px; border-right:1px solid #e6e6e0; }
+.nx-feature-strip>div:last-child { border-right:0; }
+.nx-feature-strip b { color:#9a9b93; font-size:10px; font-weight:700; }
+.nx-feature-strip span { color:#42433d; font-size:12px; font-weight:620; }
+.nx-panel { margin:0 0 18px!important; padding:23px!important; border:1px solid #deded8!important; border-radius:9px!important; background:#fff!important; box-shadow:0 2px 8px #17181508; }
+.nx-panel-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin:0 0 19px; }
+.nx-panel-heading h2 { margin:0!important; color:#24251f; font-size:17px!important; font-weight:690!important; letter-spacing:-.02em; }
+.nx-panel-heading p { margin:5px 0 0; color:#81827a; font-size:11px; line-height:1.55; }
+.nx-panel-index { display:grid; width:30px; height:30px; flex:0 0 30px; place-items:center; border:1px solid #e5e5df; border-radius:6px; color:#777970; font-size:10px; font-weight:700; }
+.nx-pair-content { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr); gap:22px; align-items:start; }
+.nx-pair-content>p:first-child { margin:0; color:#65665f; font-size:12px; line-height:1.7; }
+.nx-pair-content>button,.nx-panel button.tf-product-primary,.nx-twin-page button.tf-product-primary {
+  min-height:39px; padding:9px 15px; border:1px solid #20211f; border-radius:6px;
+  background:#20211f; color:#fff; font-size:11px; font-weight:680;
+}
+.nx-pair-content>button:hover,.nx-panel button.tf-product-primary:hover { background:#393a35; }
+.nx-pair-content .tf-pair-code { display:grid; gap:5px; margin:12px 0; padding:18px; border:1px dashed #c8c9c1; border-radius:7px; background:#fafaf8; text-align:center; }
+.nx-pair-content .tf-pair-code strong { color:#171815; font-family:ui-monospace,monospace; font-size:30px; letter-spacing:.18em; }
+.nx-pair-content .tf-pair-code small { color:#777970; font-size:10px; }
+.nx-pair-content .tf-product-note { grid-column:1/-1; margin:0; padding:11px 13px; border-left:2px solid #c8c9c1; background:#f8f8f5; color:#73746c; font-size:10px; line-height:1.6; }
+.nx-devices-panel .tf-product-row { align-items:center; }
+.nx-empty-state { display:grid; justify-items:center; gap:5px; padding:27px 16px; border:1px dashed #d8d8d1; border-radius:7px; background:#fbfbf9; text-align:center; }
+.nx-empty-icon { display:grid; width:34px; height:34px; place-items:center; margin-bottom:3px; border:1px solid #e1e1db; border-radius:7px; color:#777970; font-size:19px; }
+.nx-empty-state b { color:#42433d; font-size:12px; }
+.nx-empty-state p { margin:0; color:#85867e; font-size:10px; }
+.nx-device-row { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:13px 0; border-top:1px solid #ecece7; }
+.nx-device-row>div b { color:#363730; font-size:12px; }
+.nx-device-row small { display:block; margin-top:4px; color:#85867e; font-size:10px; }
+.nx-device-row button,.nx-panel .tf-product-row>button:not(.tf-product-primary) { min-height:32px; padding:6px 11px; border:1px solid #deded8; border-radius:6px; background:#fff; color:#55564f; font-size:10px; font-weight:620; }
+.nx-twin-strip { margin-bottom:24px; }
+.nx-twin-lab>p { max-width:850px; margin:0 0 17px; color:#74756d; font-size:11px; line-height:1.65; }
+.nx-editor-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:16px 0 20px; }
+.nx-editor-card { display:grid; min-width:0; gap:9px; padding:13px; border:1px solid #deded8; border-radius:7px; background:#fbfbf9; }
+.nx-editor-label { display:flex; align-items:center; gap:8px; color:#4b4c45; font-size:9px; font-weight:750; letter-spacing:.08em; }
+.nx-editor-label i { display:grid; width:21px; height:21px; place-items:center; border:1px solid #e1e1db; border-radius:5px; color:#777970; font-size:9px; font-style:normal; }
+.nx-editor-card textarea { width:100%; min-width:0; min-height:245px; padding:12px; border:1px solid #dcdcd5; border-radius:6px; background:#fff; color:#3d3e38; font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; resize:vertical; }
+.nx-twin-page details { margin:16px 0; padding:14px; border:1px solid #e3e3dd; border-radius:7px; background:#fbfbf9; }
+.nx-twin-page details summary { color:#3f4039; font-size:11px; font-weight:650; cursor:pointer; }
+.nx-twin-page .nx-field-label { display:grid; gap:7px; margin:14px 0; color:#4e4f48; font-size:10px; font-weight:680; }
+.nx-twin-page textarea:not(.nx-editor-card textarea) { width:100%; min-width:0; padding:11px; border:1px solid #dcdcd5; border-radius:6px; background:#fff; color:#373831; font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace; }
+.nx-twin-page textarea:focus { outline:2px solid #ecece7; border-color:#96978e; }
+.nx-twin-page .tf-journey-editor { min-height:120px; }
+.nx-twin-page .tf-product-note { padding:10px 12px; border-left:2px solid #d1d1ca; background:#f8f8f5; color:#777870; font-size:10px; line-height:1.6; }
+.nx-twin-page .tf-product-row { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:16px 0; padding-top:14px; border-top:1px solid #ecece7; }
+.nx-twin-page .tf-product-row label { display:grid; gap:6px; color:#4e4f48; font-size:10px; font-weight:680; }
+.nx-twin-page select { min-height:36px; padding:7px 10px; border:1px solid #dcdcd5; border-radius:6px; background:#fff; color:#3d3e38; font-size:11px; }
+.nx-evidence-grid { margin-top:16px; }
+.nx-evidence-card { min-width:0; padding:16px; border:1px solid #deded8; border-radius:8px; background:#fff; }
+.nx-evidence-card h3 { margin:0 0 12px; padding-bottom:11px; border-bottom:1px solid #ecece7; color:#363730; font-size:12px; font-weight:680; }
+.nx-evidence-card .tf-remote-screen { display:block; width:100%; max-height:380px; object-fit:contain; border:1px solid #e3e3dd; border-radius:6px; background:#f7f7f4; }
+.nx-evidence-card ol { display:grid; gap:8px; margin:14px 0; padding-left:20px; color:#66675f; font-size:10px; line-height:1.6; }
+.nx-evidence-card li small { display:block; color:#898a82; }
+.nx-product-page .tf-error-text[role="alert"] { padding:12px 14px; border:1px solid #e5c9c3; border-radius:6px; background:#fff9f7; }
+@media(max-width:850px) {
+  .nx-product-page { width:calc(100% - 36px); padding:28px 0 48px; }
+  .nx-pair-content { grid-template-columns:1fr; }
+  .nx-editor-grid { grid-template-columns:1fr; }
+}
+@media(max-width:560px) {
+  .nx-product-page { width:calc(100% - 28px); padding:22px 0 40px; }
+  .nx-page-header { align-items:flex-start; flex-direction:column; gap:14px; }
+  .nx-page-header h1 { font-size:29px!important; }
+  .nx-feature-strip>div { min-height:54px; gap:7px; padding:9px; }
+  .nx-feature-strip span { font-size:10px; }
+  .nx-panel { padding:16px!important; }
+  .nx-twin-page .tf-product-row { align-items:stretch; flex-direction:column; }
+  .nx-device-row { align-items:flex-start; }
+}
