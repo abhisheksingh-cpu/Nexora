@@ -31,6 +31,12 @@ export default function SettingsPage() {
     return () => { active = false; };
   }, [retryCount]);
 
+  function retryProfile() {
+    setLoading(true);
+    setNotice("Retrying profile load…");
+    setRetryCount(count => count + 1);
+  }
+
   async function saveProfile() {
     setSaving(true);
     setNotice("");
@@ -65,16 +71,16 @@ export default function SettingsPage() {
             <div className="tf-settings-form-grid">
               <label>
                 First name
-                <input value={firstName} onChange={event => setFirstName(event.target.value)} autoComplete="given-name" disabled={loading || saving} />
+                <input value={firstName} onChange={event => setFirstName(event.target.value)} autoComplete="given-name" disabled={loading || saving || loadFailed} />
               </label>
               <label>
                 Last name
-                <input value={lastName} onChange={event => setLastName(event.target.value)} autoComplete="family-name" disabled={loading || saving} />
+                <input value={lastName} onChange={event => setLastName(event.target.value)} autoComplete="family-name" disabled={loading || saving || loadFailed} />
               </label>
             </div>
             <div className="tf-settings-footer">
               <p role="status" aria-live="polite">{loading ? "Loading profile…" : notice}</p>
-              {loadFailed && <button className="tf-settings-retry" type="button" onClick={() => setRetryCount(count => count + 1)} disabled={loading || saving}>Retry</button>}
+              {loadFailed && <button className="tf-settings-retry" type="button" onClick={retryProfile} disabled={loading || saving}>Retry</button>}
               <button className="tf-settings-primary" type="button" onClick={() => void saveProfile()} disabled={loading || saving || loadFailed}>
                 {saving ? "Saving…" : "Save changes"}
               </button>
