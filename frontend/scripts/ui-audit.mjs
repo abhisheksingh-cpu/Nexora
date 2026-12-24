@@ -172,7 +172,7 @@ try {
       documentWidth: document.documentElement.scrollWidth,
       mainCount: document.querySelectorAll("main").length,
       background: getComputedStyle(document.body).backgroundColor,
-      unnamedButtons: [...document.querySelectorAll("button")].filter(node => node.getClientRects().length && !(node.getAttribute("aria-label") || node.innerText || "").trim()).map(node => node.outerHTML),
+      unnamedButtons: [...document.querySelectorAll("button")].filter(node => node.getClientRects().length && !(node.getAttribute("aria-label") || node.textContent || "").trim()).map(node => node.outerHTML),
       unnamedFields: [...document.querySelectorAll("input:not([type='hidden']), textarea, select")].filter(node => node.getClientRects().length && !(node.getAttribute("aria-label") || node.getAttribute("aria-labelledby") || node.labels?.length)).map(node => node.outerHTML),
       emptyLinks: [...document.querySelectorAll("a")].filter(node => node.getClientRects().length && !(node.getAttribute("href") || "").trim()).map(node => node.outerHTML),
       navigation: (() => {
