@@ -174,3 +174,37 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
   .tf-section-grid, .tf-detail-grid { grid-template-columns: minmax(0, 1fr) !important; }
   .tf-content { padding: 20px 14px !important; }
 }
+
+/* Product navigation and home dashboard finish — strict monochrome system. */
+.tf-home-mode { background: #fff !important; color: #111 !important; }
+.tf-app-shell .tf-home-content { width: min(900px, calc(100% - 56px)) !important; margin: clamp(38px, 8vh, 92px) auto 56px !important; }
+.tf-app-shell .tf-home-heading { max-width: 720px; margin: 0 0 26px !important; }
+.tf-app-shell .tf-home-heading h1 { color: #111 !important; font-size: clamp(30px, 4vw, 44px) !important; font-weight: 700 !important; letter-spacing: -.045em !important; line-height: 1.08 !important; }
+.tf-app-shell .tf-home-heading p { max-width: 620px; color: #666 !important; font-size: 15px !important; line-height: 1.65 !important; }
+.tf-app-shell .tf-home-eyebrow, .tf-app-shell .tf-section-kicker { color: #666 !important; letter-spacing: .09em !important; }
+.tf-app-shell .tf-home-composer { border: 1px solid #bdbdbd !important; border-radius: 10px !important; outline: 0 !important; box-shadow: 0 8px 28px rgb(0 0 0 / 4%) !important; }
+.tf-app-shell .tf-composer-actions button { background: #111 !important; border-color: #111 !important; color: #fff !important; }
+.tf-home-tools { margin-top: 34px; }
+.tf-home-tools-heading { margin-bottom: 14px; }
+.tf-home-tools-heading h2 { margin: 5px 0 4px; color: #111; font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
+.tf-home-tools-heading p { margin: 0; color: #666; font-size: 13px; }
+.tf-home-tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.tf-home-tool-card { display: grid; grid-template-columns: 38px minmax(0,1fr) 20px; align-items: start; gap: 13px; min-height: 112px; padding: 17px; border: 1px solid #dedede; border-radius: 9px; background: #fff; color: #111 !important; text-decoration: none; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+.tf-home-tool-card:hover { border-color: #888; background: #fafafa; transform: translateY(-1px); }
+.tf-home-tool-icon { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid #ddd; border-radius: 8px; background: #f5f5f5; color: #111; font-size: 19px; }
+.tf-home-tool-card b { display: block; margin: 1px 0 5px; font-size: 14px; font-weight: 650; }
+.tf-home-tool-card small { display: block; color: #666; font-size: 12px; line-height: 1.55; }
+.tf-home-tool-arrow { color: #555; font-size: 17px; }
+.tf-recent-executions { margin-top: 38px !important; }
+.tf-top-navigation .tf-top-link[aria-current="page"] { background: #eee !important; color: #111 !important; }
+.tf-product-shell { background: #fff !important; color: #111 !important; }
+.tf-product-main { width: min(1120px, 100%); margin-inline: auto; padding: clamp(24px, 5vw, 56px) !important; }
+.tf-product-main > h1 { margin: 8px 0 8px; color: #111 !important; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.04em; }
+.tf-product-lead { max-width: 680px; color: #666 !important; line-height: 1.65; }
+@media(max-width:650px) {
+ .tf-app-shell .tf-home-content { width: calc(100% - 32px) !important; margin: 32px auto 36px !important; }
+ .tf-app-shell .tf-home-heading h1 { font-size: 30px !important; }
+ .tf-home-tools-grid { grid-template-columns: minmax(0,1fr); }
+ .tf-home-tool-card { min-height: 96px; }
+ .tf-product-main { padding: 24px 16px !important; }
+}
