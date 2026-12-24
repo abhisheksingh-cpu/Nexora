@@ -247,3 +247,56 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{
     font-size: 14px !important;
   }
 }
+
+
+/* Signed-in account controls. */
+.tf-top-navigation .tf-account-link {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  max-width: 220px !important;
+  min-height: 34px !important;
+  padding: 4px 9px 4px 5px !important;
+  border: 1px solid #e1e6ee !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #26364d !important;
+  font-size: 12px !important;
+  text-decoration: none !important;
+}
+.tf-top-navigation .tf-account-link:hover {
+  background: #f5f8fc !important;
+  border-color: #cbd5e1 !important;
+}
+.tf-account-avatar {
+  display: inline-grid !important;
+  flex: 0 0 24px !important;
+  width: 24px !important;
+  height: 24px !important;
+  place-items: center !important;
+  border-radius: 50% !important;
+  background: #eaf2ff !important;
+  color: #245aa8 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+.tf-account-email {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+@media (max-width: 650px) {
+  .tf-top-navigation .tf-top-actions {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    max-width: 100% !important;
+  }
+  .tf-top-navigation .tf-account-link {
+    max-width: min(42vw, 180px) !important;
+  }
+  .tf-top-navigation .tf-account-email {
+    max-width: 105px !important;
+  }
+}
