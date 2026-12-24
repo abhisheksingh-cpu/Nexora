@@ -144,7 +144,8 @@ try {
   await settingsPage.getByRole("status").filter({ hasText: "Could not load your profile" }).waitFor({ state: "visible" });
   assert.equal(await settingsPage.getByRole("button", { name: "Save changes" }).isDisabled(), true, "Saving must be disabled when profile data failed to load.");
   await settingsPage.getByRole("button", { name: "Retry" }).click();
-  await settingsPage.getByDisplayValue("QA").waitFor({ state: "visible" });
+  await settingsPage.locator('input[autocomplete="given-name"]').waitFor({ state: "visible" });
+  assert.equal(await settingsPage.locator('input[autocomplete="given-name"]').inputValue(), "QA", "Retry must restore the saved profile values.");
   assert.equal(await settingsPage.getByRole("button", { name: "Save changes" }).isDisabled(), false, "Saving must become available after a successful profile retry.");
   await settingsPage.getByLabel("First name").fill("Nexora");
   await settingsPage.getByRole("button", { name: "Save changes" }).click();
