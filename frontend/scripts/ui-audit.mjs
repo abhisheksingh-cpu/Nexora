@@ -101,7 +101,9 @@ try {
       mainCount: document.querySelectorAll("main").length,
       background: getComputedStyle(document.body).backgroundColor
     }));
-    assert.ok(response && response.status() < 500, `Route ${route} returned a server error.`);
+    assert.ok(response, `Route ${route} did not return a response.`);
+    assert.equal(response.status(), 200, `Route ${route} returned HTTP ${response.status()}.`);
+    assert.ok(result.mainCount >= 1, `Route ${route} is missing a main landmark.`);
     assert.ok(result.bodyText.length > 0, `Route ${route} rendered an empty page.`);
     assert.ok(result.documentWidth <= result.viewportWidth, `Route ${route} overflows horizontally on desktop.`);
     if (["/settings/", "/pocket/", "/twin/"].includes(route)) {
