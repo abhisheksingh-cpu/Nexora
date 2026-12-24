@@ -93,6 +93,12 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         settings.data_dir.mkdir(parents=True, exist_ok=True)
+        if os.getenv("RENDER") and not settings.demo_mode and settings.database_url.startswith("sqlite"):
+            raise RuntimeError(
+                "Production mode requires durable PostgreSQL on Render. "
+                "Set DATABASE_URL to a managed PostgreSQL connection string before setting DEMO_MODE=false; "
+                "SQLite on an ephemeral service can erase accounts, sessions, and test history."
+            )
         if os.getenv("RENDER") and settings.database_url.startswith("sqlite"):
             log.warning(
                 "RENDER_STORAGE_WARNING: DATABASE_URL uses SQLite at %s. Render instance "
@@ -101,6 +107,7 @@ def create_app(
                 "a persistent disk and point SQLite to its mounted path.",
                 settings.database_url.rsplit("/", 1)[-1],
             )
+
         engine = make_engine(settings.database_url)
         await init_db(engine)
         sessions = make_session_factory(engine)
