@@ -254,3 +254,20 @@ button:disabled { color: #777 !important; background: #e8e8e8 !important; border
 [class*="ring-indigo-"], [class*="ring-purple-"], [class*="ring-violet-"] {
   --tw-ring-color: #bdbdbd !important;
 }
+
+
+/* Keep every primary destination visible on narrow screens without hidden nav items. */
+@media (max-width: 650px) {
+  .tf-top-navigation .tf-top-links {
+    flex: 1 0 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: space-between !important;
+    gap: 4px !important;
+    width: 100% !important;
+    overflow: visible !important;
+  }
+  .tf-top-navigation .tf-top-link {
+    flex: 0 0 auto !important;
+    padding-inline: 7px !important;
+  }
+}
