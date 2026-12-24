@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const commands = [
-  { label: "Workspace", detail: "Create and monitor browser tests", href: "/" },
+  { label: "Browser Automation", detail: "Launch and monitor the autonomous browser agent", href: "/" },
   { label: "Test history", detail: "Search executions and inspect evidence", href: "/runs/" },
   { label: "PocketQA", detail: "Manage paired devices and remote runs", href: "/pocket/" },
   { label: "Compare", detail: "Compare original and proposed interfaces", href: "/twin/" },
