@@ -28,9 +28,9 @@ Create these values:
 
 | Name | Type | Value |
 |---|---|---|
-| `TESTFLOW_API_URL` | Repository variable | Base URL of your Nexora API, e.g. `https://nexora-ai-live.onrender.com` |
-| `TESTFLOW_SUITE_ID` | Repository variable | The suite ID from Nexora |
-| `TESTFLOW_API_KEY` | Repository secret | The API key configured on your Nexora server |
+| `NEXORA_API_URL` | Repository variable | Base URL of your Nexora API, e.g. `https://nexora-ai-live.onrender.com` |
+| `NEXORA_SUITE_ID` | Repository variable | The suite ID from Nexora |
+| `NEXORA_API_KEY` | Repository secret | The API key configured on your Nexora server |
 
 Do not commit the API key into the workflow or repository.
 
