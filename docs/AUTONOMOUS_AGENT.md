@@ -53,7 +53,7 @@ A local CLI can use the separate backend API key.
 
 ```bash
 export GEMINI_API_KEY='your-private-key'
-export TESTFLOW_API_KEY='a-separate-long-random-nexora-key'
+export NEXORA_API_KEY='a-separate-long-random-nexora-key'
 export PUBLIC_ORIGIN='https://your-domain.example'
 docker compose -f compose.live.yml up --build -d
 ```
@@ -65,7 +65,7 @@ source control or embed them in the frontend. Docker/hosting was not available f
 an actual deployment during this implementation; the container configuration was
 not live-tested.
 
-The Gemini key is a backend secret. `TESTFLOW_API_KEY` is a different API credential
+The Gemini key is a backend secret. `NEXORA_API_KEY` is a different API credential
 for administrative/legacy access: do not distribute it to users. Public users should
 register/login and receive workspace-scoped sessions. Do not disable network guards.
 
@@ -73,7 +73,7 @@ register/login and receive workspace-scoped sessions. Do not disable network gua
 
 ```bash
 cd backend
-export TESTFLOW_API_KEY='same-value-as-backend-API_KEY'
+export NEXORA_API_KEY='same-value-as-backend-API_KEY'
 python -m app.coordinator https://your-authorized-app.example \
   --area 'Search and result filtering' \
   --area 'Navigation and public detail pages' \
