@@ -300,3 +300,116 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}a{
     max-width: 105px !important;
   }
 }
+
+
+/* Final workspace polish: visible primary actions, clear navigation spacing and blue focus states. */
+:root {
+  --nexora-blue: #2563eb;
+  --nexora-blue-dark: #1d4ed8;
+  --nexora-ink: #17243a;
+  --nexora-muted: #64748b;
+  --nexora-border: #e2e8f0;
+}
+.tf-top-navigation .tf-top-links {
+  margin-left: 18px !important;
+}
+.tf-top-navigation .tf-brand {
+  margin-right: 4px !important;
+}
+.tf-app-shell .tf-home-heading h1 {
+  color: var(--nexora-ink) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em !important;
+}
+.tf-app-shell .tf-home-heading p {
+  color: var(--nexora-muted) !important;
+}
+.tf-app-shell .tf-home-eyebrow,
+.tf-app-shell .tf-section-kicker {
+  color: #52709a !important;
+}
+.tf-app-shell .tf-home-composer {
+  border: 1px solid var(--nexora-border) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  box-shadow: 0 8px 24px rgba(15, 35, 65, .045) !important;
+}
+.tf-app-shell .tf-reference-form textarea {
+  display: block !important;
+  width: 100% !important;
+  min-height: 132px !important;
+  padding: 12px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: var(--nexora-ink) !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
+  resize: vertical !important;
+}
+.tf-app-shell .tf-reference-form textarea:focus {
+  outline: 2px solid rgba(37, 99, 235, .18) !important;
+  outline-offset: -2px !important;
+}
+.tf-app-shell .tf-composer-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+  padding: 8px 2px 2px !important;
+}
+.tf-app-shell .tf-composer-actions p {
+  margin: 0 !important;
+  color: var(--nexora-muted) !important;
+  font-size: 12px !important;
+}
+.tf-app-shell .tf-composer-actions button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 40px !important;
+  padding: 9px 17px !important;
+  border: 1px solid var(--nexora-blue) !important;
+  border-radius: 8px !important;
+  background: var(--nexora-blue) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  font-weight: 650 !important;
+  box-shadow: 0 2px 5px rgba(37, 99, 235, .18) !important;
+}
+.tf-app-shell .tf-composer-actions button:hover:not(:disabled) {
+  border-color: var(--nexora-blue-dark) !important;
+  background: var(--nexora-blue-dark) !important;
+}
+.tf-app-shell .tf-composer-actions button:disabled {
+  opacity: .6 !important;
+  cursor: wait !important;
+}
+.tf-app-shell .tf-recent-executions {
+  padding-top: 8px !important;
+}
+.tf-app-shell .tf-recent-heading h2 {
+  color: var(--nexora-ink) !important;
+  font-weight: 650 !important;
+}
+.tf-app-shell .tf-recent-row {
+  border-bottom-color: #edf1f6 !important;
+}
+@media (max-width: 650px) {
+  .tf-top-navigation .tf-top-links {
+    margin-left: 0 !important;
+  }
+  .tf-app-shell .tf-home-content {
+    margin-top: 28px !important;
+  }
+  .tf-app-shell .tf-reference-form textarea {
+    min-height: 124px !important;
+  }
+  .tf-app-shell .tf-composer-actions {
+    align-items: flex-start !important;
+  }
+  .tf-app-shell .tf-composer-actions button {
+    width: 100% !important;
+  }
+}
