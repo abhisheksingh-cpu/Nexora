@@ -1,20 +1,26 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { createContractDraft, confirmContractDraft, createQueuedRun, resolveGoalDestination } from "@/lib/api";
-import type { ContractDraftResponse } from "@/lib/types";
+import { createContractDraft, confirmContractDraft, createQueuedRun, createScenarioRun, resolveGoalDestination } from "@/lib/api";
+import type { ContractDraftResponse, ScenarioInfo } from "@/lib/types";
 import { effortSteps, validateGoal, validateTarget } from "@/lib/runPreparation";
 import ContractReview from "./ContractReview";
 import ErrorBanner from "./ErrorBanner";
 
 const MAX_GOAL_LENGTH = 5000;
 
-export default function RunForm({ onCreated, suggestedGoal = "" }: { onCreated: (runId: string) => void; suggestedGoal?: string }) {
+export default function RunForm({ onCreated, suggestedGoal = "", demoMode = false, scenarios = [] }: {
+  onCreated: (runId: string) => void;
+  suggestedGoal?: string;
+  demoMode?: boolean;
+  scenarios?: ScenarioInfo[];
+}) {
   const [goal, setGoal] = useState("");
   const [draft, setDraft] = useState<ContractDraftResponse | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedScenario, setSelectedScenario] = useState(scenarios[0]?.id ?? "");
 
   useEffect(() => {
     setGoal(suggestedGoal);
@@ -24,6 +30,20 @@ export default function RunForm({ onCreated, suggestedGoal = "" }: { onCreated: 
   }, [suggestedGoal]);
 
   function invalidateDraft() { setDraft(null); setConfirmed(false); setError(null); }
+
+  async function startDemoScenario() {
+    if (!selectedScenario || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const run = await createScenarioRun(selectedScenario);
+      onCreated(run.run_id);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not start the guided demo.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -60,6 +80,41 @@ export default function RunForm({ onCreated, suggestedGoal = "" }: { onCreated: 
       onCreated(run.run_id);
     } catch (err) { setError(err instanceof Error ? err.message : "Could not start the reviewed run."); }
     finally { setBusy(false); }
+  }
+
+  if (demoMode) {
+    return (
+      <div className="tf-preparation tf-demo-picker">
+        <div className="tf-demo-intro">
+          <div><span className="tf-demo-label">GUIDED PUBLIC DEMO</span><h2>Choose what to explore</h2></div>
+          <p>Each scenario runs against Nexora’s sample shop. No external website or account is required.</p>
+        </div>
+        <div className="tf-demo-scenarios">
+          {scenarios.map(scenario => (
+            <button
+              className="tf-demo-scenario"
+              type="button"
+              key={scenario.id}
+              aria-pressed={selectedScenario === scenario.id}
+              disabled={busy}
+              onClick={() => setSelectedScenario(scenario.id)}
+            >
+              <span className="tf-demo-scenario-check" aria-hidden="true">{selectedScenario === scenario.id ? "✓" : ""}</span>
+              <b>{scenario.title}</b>
+              <span>{scenario.description}</span>
+            </button>
+          ))}
+          {!scenarios.length && <p className="tf-demo-empty" role="status">Guided scenarios are temporarily unavailable. Refresh the page and try again.</p>}
+        </div>
+        <div className="tf-demo-actions">
+          <button className="tf-demo-run" type="button" disabled={busy || !scenarios.some(s => s.id === selectedScenario)} onClick={() => void startDemoScenario()}>
+            {busy ? "Starting scenario…" : "Run selected scenario"}
+          </button>
+          <p>Public demo · Recorded AI responses · Isolated practice website</p>
+        </div>
+        {error && <ErrorBanner message={error} />}
+      </div>
+    );
   }
 
   return (
