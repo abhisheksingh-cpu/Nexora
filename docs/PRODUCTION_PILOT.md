@@ -29,7 +29,7 @@ The launcher uses installed Microsoft Edge, asks for your Gemini key privately, 
 
 Use the complete project, not the patch alone. On a Docker-capable host, place the Compose file, Dockerfile, source directories, and Caddyfile together. Native Windows development remains supported. Docker Desktop can validate the stack on Windows; cloud containers use Linux. Provisioning a VM, a domain, and Docker is not performed by this patch.
 
-Set these variables privately: GEMINI_API_KEY, TESTFLOW_API_KEY (a separate random application key), TESTFLOW_HOST (hostname without https://), and PILOT_PASSWORD_HASH. Generate the additional gateway password hash interactively, without putting the password in command history:
+Set these variables privately: GEMINI_API_KEY, NEXORA_API_KEY (a separate random application key), NEXORA_HOST (hostname without https://), and PILOT_PASSWORD_HASH. Generate the additional gateway password hash interactively, without putting the password in command history:
 
 ```powershell
 docker run --rm -it caddy:2-alpine caddy hash-password
