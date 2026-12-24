@@ -98,8 +98,8 @@ export default function Home() {
     } catch (error) { setAuthError(error instanceof Error ? error.message : "Could not sign out. Try again."); }
   }
 
-  if (!config || (!config.demo_mode && !sessionReady)) return <main className="tf-loading"><div><img className="tf-brand-mark tf-loading-mark" src="/nexora-mark.svg" alt=""/><span className="tf-spinner"/><p>Loading Nexora...</p></div></main>;
-  if (sessionError) return <main className="tf-auth"><div className="tf-auth-brand"><img className="tf-brand-mark" src="/nexora-mark.svg" alt=""/><span className="tf-brand-copy"><strong>NEXORA</strong><small>Autonomous Quality Engineering</small></span></div><p role="alert">{sessionError}</p><button onClick={() => void checkSession()}>Try again</button></main>;
+  if (!config || (!config.demo_mode && !sessionReady)) return <main className="tf-loading"><div><strong className="tf-loading-wordmark">Nexora</strong><span className="tf-spinner"/><p>Loading Nexora...</p></div></main>;
+  if (sessionError) return <main className="tf-auth"><div className="tf-auth-brand"><span className="tf-brand-copy"><strong>Nexora</strong><small>Autonomous Quality Engineering</small></span></div><p role="alert">{sessionError}</p><button onClick={() => void checkSession()}>Try again</button></main>;
   if (!config.demo_mode && !account) return <AuthScreen
     mode={authMode} email={email} password={password} workspaceName={workspaceName}
     error={authError} busy={authBusy} onEmail={setEmail} onPassword={setPassword}
