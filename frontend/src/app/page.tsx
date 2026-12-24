@@ -120,7 +120,7 @@ export default function Home() {
             <header className="tf-home-heading">
               <span className="tf-home-eyebrow">Autonomous quality workspace</span>
               <h1>Make every journey work.</h1>
-              <p>Describe what matters. Nexora explores, checks, and brings back evidence.</p>
+              <p>{config.demo_mode ? "Choose a guided scenario. Nexora runs it against a safe sample shop and returns browser evidence." : "Describe what matters. Nexora explores, checks, and brings back evidence."}</p>
             </header>
 
             {authError && <p role="alert">{authError}</p>}
