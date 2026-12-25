@@ -38,6 +38,39 @@ try {
   assert.match(await landingPage.locator("body").innerText(), /Ship with confidence/i, "Public landing page must communicate the Nexora product proposition.");
   assert.ok(await landingPage.getByRole("link", { name: /Get started|Open workspace|Launch workspace/i }).count() > 0, "Landing page must provide a clear path into the product workspace.");
   await landingPage.screenshot({ path: new URL("nexora-landing-desktop.png", outputDir).pathname, fullPage: true });
+  const decomposition = await landingPage.locator(".nx-decompose").evaluate(element => ({
+    top: element.getBoundingClientRect().top + window.scrollY,
+    height: element.offsetHeight,
+  }));
+  for (const [label, progress] of [["start", 0.08], ["actions", 0.5], ["engine", 0.9]]) {
+    await landingPage.evaluate(({ top, height, progress }) => {
+      window.scrollTo(0, top + progress * Math.max(1, height - window.innerHeight));
+    }, { ...decomposition, progress });
+    await landingPage.waitForTimeout(220);
+    const frame = await landingPage.evaluate(() => {
+      const opacity = selector => {
+        const element = document.querySelector(selector);
+        return element ? Number.parseFloat(getComputedStyle(element).opacity) : null;
+      };
+      const sticky = document.querySelector(".nx-decompose-sticky").getBoundingClientRect();
+      const stage = document.querySelector(".nx-decompose-stage").getBoundingClientRect();
+      return {
+        stickyTop: sticky.top,
+        stageRight: stage.right,
+        viewportWidth: document.documentElement.clientWidth,
+        testPlanOpacity: opacity(".nx-stage-tests"),
+        engineOpacity: opacity(".nx-engine-core"),
+      };
+    });
+    assert.ok(Math.abs(frame.stickyTop) <= 2, `Decomposition must remain pinned during the ${label} phase.`);
+    assert.ok(frame.stageRight <= frame.viewportWidth, `Decomposition stage must stay inside the viewport during the ${label} phase.`);
+    if (label === "actions") assert.ok(frame.testPlanOpacity >= 0.5, "Test-plan components must be visible during the action phase.");
+    if (label === "engine") assert.ok(frame.engineOpacity >= 0.5, "Nexora Engine must assemble visibly at the end of the scroll story.");
+    await landingPage.screenshot({ path: new URL(`nexora-scroll-${label}.png`, outputDir).pathname });
+  }
+  await landingPage.evaluate(() => window.scrollTo(0, 0));
+  await landingPage.waitForTimeout(100);
+
   await landingPage.setViewportSize({ width: 390, height: 844 });
   await landingPage.waitForTimeout(100);
   const landingMobile = await landingPage.evaluate(() => ({ viewportWidth: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth }));
