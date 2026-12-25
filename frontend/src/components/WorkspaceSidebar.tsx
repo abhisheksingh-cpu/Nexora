@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const commands = [
-  { label: "Browser Automation", detail: "Launch and monitor the autonomous browser agent", href: "/" },
+  { label: "Browser Automation", detail: "Launch and monitor the autonomous browser agent", href: "/workspace/" },
   { label: "Test history", detail: "Search executions and inspect evidence", href: "/runs/" },
   { label: "PocketQA", detail: "Manage paired devices and remote runs", href: "/pocket/" },
   { label: "Compare", detail: "Compare original and proposed interfaces", href: "/twin/" },
@@ -46,13 +46,13 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
   function startNew() {
     setPaletteOpen(false);
     if (onNew) onNew();
-    else window.location.href = "/";
+    else window.location.href = "/workspace/";
   }
 
   return (
     <>
       <header className="tf-left tf-top-navigation">
-        <a className="tf-brand" href="/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>
+        <a className="tf-brand" href="/workspace/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>
           <span className="tf-brand-wordmark">Nexora</span>
         </a>
         <nav className="tf-top-links" aria-label="Primary navigation">
@@ -60,7 +60,7 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
         </nav>
         <div className="tf-top-actions">
           <button className="tf-command-trigger" type="button" onClick={() => { setPaletteOpen(true); setQuery(""); }} aria-haspopup="dialog" aria-label="Open command palette">⌕ <span>Search</span> <kbd>Ctrl K</kbd></button>
-          <a className="tf-top-new" href="/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>New test</a>
+          <a className="tf-top-new" href="/workspace/" onClick={onNew ? (event) => { event.preventDefault(); onNew(); } : undefined}>New test</a>
           {accountEmail && <a className="tf-account-link" href="/settings/" title={accountEmail} aria-label={`Account settings for ${accountEmail}`}>
             <span className="tf-account-avatar" aria-hidden="true">{accountEmail.slice(0, 1).toUpperCase()}</span>
             <span className="tf-account-email">{accountEmail}</span>
