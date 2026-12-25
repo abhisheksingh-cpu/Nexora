@@ -3,6 +3,7 @@ import { mkdir } from "node:fs/promises";
 import { chromium } from "playwright";
 
 const baseUrl = process.env.BASE_URL || "http://127.0.0.1:3000";
+const appUrl = new URL("/workspace/", baseUrl).toString();
 const outputDir = new URL("../artifacts/", import.meta.url);
 await mkdir(outputDir, { recursive: true });
 
@@ -32,7 +33,19 @@ try {
     ? route.fulfill({ status: 202, contentType: "application/json", body: JSON.stringify({ run_id: "0123456789abcdef0123456789abcdef", status: "queued" }) })
     : route.fulfill({ status: 200, contentType: "application/json", body: "[]" }));
 
-  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  const landingPage = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+  await landingPage.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.match(await landingPage.locator("body").innerText(), /Ship with confidence/i, "Public landing page must communicate the Nexora product proposition.");
+  assert.ok(await landingPage.getByRole("link", { name: /Get started|Open workspace|Launch workspace/i }).count() > 0, "Landing page must provide a clear path into the product workspace.");
+  await landingPage.screenshot({ path: new URL("nexora-landing-desktop.png", outputDir).pathname, fullPage: true });
+  await landingPage.setViewportSize({ width: 390, height: 844 });
+  await landingPage.waitForTimeout(100);
+  const landingMobile = await landingPage.evaluate(() => ({ viewportWidth: document.documentElement.clientWidth, documentWidth: document.documentElement.scrollWidth }));
+  assert.ok(landingMobile.documentWidth <= landingMobile.viewportWidth, "Marketing landing page overflows horizontally on mobile.");
+  await landingPage.screenshot({ path: new URL("nexora-landing-mobile.png", outputDir).pathname, fullPage: true });
+  await landingPage.close();
+
+  await page.goto(appUrl, { waitUntil: "networkidle" });
   await page.locator(".tf-demo-picker").waitFor({ state: "visible" });
   assert.equal(await page.locator(".tf-demo-scenario").count(), 3, "Public demo must show all three supported scenarios.");
   assert.equal(await page.locator("#test-goal").count(), 0, "Public demo must not show an unsupported free-form URL/goal form.");
@@ -104,7 +117,7 @@ try {
   await authPage.route("**/api/auth/me", route => route.fulfill({
     status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Not signed in" })
   }));
-  await authPage.goto(baseUrl, { waitUntil: "domcontentloaded" });
+  await authPage.goto(appUrl, { waitUntil: "domcontentloaded" });
   await authPage.locator("#tf-account-heading").waitFor({ state: "visible" });
   await authPage.screenshot({ path: new URL("nexora-auth-desktop.png", outputDir).pathname, fullPage: true });
   await authPage.getByLabel("Email address").fill("qa@example.com");
@@ -153,7 +166,7 @@ try {
   await settingsPage.close();
 
   const routes = [
-    "/", "/runs/", "/settings/", "/pocket/", "/twin/", "/remote/",
+    "/workspace/", "/runs/", "/settings/", "/pocket/", "/twin/", "/remote/",
     "/analytics/", "/assistant/", "/contracts/", "/credentials/",
     "/evidence/", "/explore/", "/findings/", "/pull-requests/",
     "/schedules/", "/test-cases/"
@@ -213,7 +226,7 @@ try {
     routeResults.push({ route, status: response.status(), desktopWidth: result.documentWidth, mobileWidth: mobile.documentWidth, mainCount: result.mainCount });
   }
   assert.deepEqual(pageErrors, [], `Unhandled browser errors: ${pageErrors.join("; ")}`);
-  console.log(JSON.stringify({ desktop: boxes, mobile, routes: routeResults, pageErrors, screenshots: ["nexora-desktop.png", "nexora-mobile.png", "nexora-auth-desktop.png", "nexora-auth-mobile.png", "nexora-settings.png", "nexora-pocket.png", "nexora-twin.png"], disabledControls }, null, 2));
+  console.log(JSON.stringify({ desktop: boxes, mobile, routes: routeResults, pageErrors, screenshots: ["nexora-landing-desktop.png", "nexora-landing-mobile.png", "nexora-desktop.png", "nexora-mobile.png", "nexora-auth-desktop.png", "nexora-auth-mobile.png", "nexora-settings.png", "nexora-pocket.png", "nexora-twin.png"], disabledControls }, null, 2));
 } finally {
   await browser.close();
 }
