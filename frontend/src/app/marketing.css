@@ -196,3 +196,36 @@ html:has(.nx-site),body:has(.nx-site){height:auto!important;min-height:100%;over
  .nx-decompose-sticky{position:relative!important;height:auto!important;min-height:0!important}
  .nx-code-stack,.nx-engine-core{opacity:1!important}
 }
+
+
+/* Landing CTA repair: preserve the monochrome palette without black-on-black text. */
+.nx-site a.nx-primary-cta,
+.nx-site a.nx-primary-cta:visited {
+  color: #fff !important;
+  background: #30302e;
+  border-color: #30302e;
+}
+.nx-site a.nx-primary-cta:hover {
+  color: #fff !important;
+  background: #484844;
+  border-color: #484844;
+}
+.nx-site .nx-checkout,
+.nx-site .nx-stage-button {
+  background: #30302e;
+}
+.nx-final-cta {
+  padding: 68px 20px 58px;
+}
+.nx-final-cta h2 {
+  margin: 16px 0 10px;
+}
+.nx-final-cta > p {
+  margin-bottom: 20px;
+}
+@media (max-width: 850px) {
+  .nx-final-cta { padding: 58px 20px 50px; }
+}
+@media (max-width: 600px) {
+  .nx-final-cta { padding: 50px 18px 44px; }
+}
