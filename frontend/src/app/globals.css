@@ -1325,3 +1325,128 @@ button,input,textarea,select { font-family:inherit; }
   .nx-twin-page .tf-product-row { align-items:stretch; flex-direction:column; }
   .nx-device-row { align-items:flex-start; }
 }
+
+
+/* Run workspace: keep the execution feed and live browser aligned side by side. */
+.tf-app-shell:has(.tf-run-mode) {
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 40%) !important;
+  grid-template-rows: 62px minmax(0, 1fr) !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.tf-app-shell:has(.tf-run-mode) > .tf-top-navigation {
+  grid-column: 1 / -1 !important;
+  grid-row: 1 !important;
+}
+.tf-app-shell:has(.tf-run-mode) > .tf-center {
+  grid-column: 1 !important;
+  grid-row: 2 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.tf-app-shell:has(.tf-run-mode) > .tf-right {
+  display: flex !important;
+  grid-column: 2 !important;
+  grid-row: 2 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  border-left: 1px solid #e5e5e2 !important;
+  background: #fff !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-conversation {
+  min-height: 0 !important;
+  padding: 26px clamp(18px, 3vw, 42px) !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-run-feed {
+  width: min(100%, 760px) !important;
+  margin: 0 auto !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-user-prompt {
+  max-width: min(88%, 620px) !important;
+  margin: 0 0 24px auto !important;
+  border: 1px solid #e5e5e2 !important;
+  border-radius: 10px !important;
+  background: #f7f7f5 !important;
+  padding: 13px 16px !important;
+  line-height: 1.6 !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-feed-line {
+  align-items: flex-start !important;
+  gap: 13px !important;
+  margin: 16px 0 !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-feed-content {
+  min-width: 0 !important;
+  flex: 1 !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-browser-panel {
+  width: 100% !important;
+  padding: 20px !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-browser-panel > h2 {
+  margin: 0 0 14px !important;
+  font-size: 16px !important;
+  letter-spacing: -.02em !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-browser-frame {
+  border: 1px solid #dcdcd8 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-browser-image,
+.tf-app-shell:has(.tf-run-mode) .tf-browser-video {
+  width: 100% !important;
+  max-height: min(48vh, 520px) !important;
+  object-fit: contain !important;
+  object-position: top center !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-browser-empty {
+  min-height: 260px !important;
+  padding: 24px !important;
+}
+.tf-app-shell:has(.tf-run-mode) .tf-devtools {
+  margin-top: 20px !important;
+}
+@media (max-width: 1050px) {
+  html, body { height: auto !important; min-height: 100% !important; overflow-x: hidden !important; overflow-y: auto !important; }
+  .tf-app-shell:has(.tf-run-mode) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: 62px minmax(460px, auto) minmax(380px, auto) !important;
+    height: auto !important;
+    min-height: 100dvh !important;
+    overflow: visible !important;
+  }
+  .tf-app-shell:has(.tf-run-mode) > .tf-top-navigation { grid-column: 1 !important; grid-row: 1 !important; }
+  .tf-app-shell:has(.tf-run-mode) > .tf-center {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    min-height: 460px !important;
+    overflow: visible !important;
+    border-bottom: 1px solid #e5e5e2 !important;
+  }
+  .tf-app-shell:has(.tf-run-mode) > .tf-right {
+    display: flex !important;
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    min-height: 380px !important;
+    overflow: visible !important;
+    border-left: 0 !important;
+    border-top: 1px solid #e5e5e2 !important;
+  }
+  .tf-app-shell:has(.tf-run-mode) .tf-conversation { overflow: visible !important; }
+  .tf-app-shell:has(.tf-run-mode) .tf-browser-image,
+  .tf-app-shell:has(.tf-run-mode) .tf-browser-video { max-height: 55vh !important; }
+}
+@media (max-width: 650px) {
+  .tf-app-shell:has(.tf-run-mode) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100dvh !important;
+  }
+  .tf-app-shell:has(.tf-run-mode) > .tf-center { min-height: 520px !important; }
+  .tf-app-shell:has(.tf-run-mode) > .tf-right { min-height: 420px !important; }
+  .tf-app-shell:has(.tf-run-mode) .tf-browser-panel { padding: 16px !important; }
+  .tf-app-shell:has(.tf-run-mode) .tf-run-feed { width: 100% !important; }
+  .tf-app-shell:has(.tf-run-mode) .tf-user-prompt { max-width: 94% !important; }
+}
