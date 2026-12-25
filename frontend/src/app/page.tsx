@@ -18,14 +18,14 @@ export default function Home() {
 
       <section className="nx-hero">
         <div className="nx-hero-copy">
-          <div className="nx-overline"><span className="nx-live-dot" /> AUTONOMOUS QUALITY ENGINEERING</div>
+          <div className="nx-overline"><span className="nx-live-dot" /> BROWSER QA, MADE VISIBLE</div>
           <h1>Ship with confidence.<br/><em>Not crossed fingers.</em></h1>
           <p className="nx-hero-lede">Your browser QA teammate. Describe a user journey, let Nexora explore it, and get a clear record of what actually happened.</p>
           <div className="nx-hero-actions"><Link className="nx-primary-cta" href="/workspace/">Start testing <span aria-hidden="true">↗</span></Link><a className="nx-text-cta" href="#workflow">See how it works <span aria-hidden="true">↓</span></a></div>
-          <div className="nx-hero-proof"><span className="nx-proof-mark">◎</span><span>Real browser journeys</span><i/><span>Evidence-led results</span><i/><span>Human oversight</span></div>
+          <div className="nx-hero-proof"><span className="nx-proof-mark">◎</span><span>Plain-language journeys</span><i/><span>Inspectable steps</span><i/><span>Evidence to review</span></div>
         </div>
         <div className="nx-hero-visual" aria-label="Illustration of an autonomous browser test with recorded evidence">
-          <div className="nx-visual-top"><span><b/> NEXORA / LIVE SESSION</span><span className="nx-visual-status">● RECORDING</span></div>
+          <div className="nx-visual-top"><span><b/> ILLUSTRATIVE PRODUCT JOURNEY</span><span className="nx-visual-status">EXAMPLE UI</span></div>
           <div className="nx-browser">
             <div className="nx-browser-bar"><span>◦ &nbsp;◦ &nbsp;◦</span><div>demo.store / checkout</div><span>↗</span></div>
             <div className="nx-store">
@@ -33,8 +33,8 @@ export default function Home() {
               <div className="nx-store-body"><div><small>YOUR CART / 01 ITEM</small><h3>Everyday<br/>essentials.</h3><p>Thoughtfully made for the everyday.</p><div className="nx-product-line"><span>Canvas tote</span><b>$28.00</b></div><div className="nx-checkout">Continue to checkout <span>→</span></div></div><div className="nx-product-art"><div className="nx-tote"><span>n.</span></div></div></div>
             </div>
           </div>
-          <div className="nx-agent-card"><div className="nx-agent-heading"><span className="nx-agent-icon">✳</span><span><b>Browser agent</b><small>Checkout journey</small></span><span className="nx-agent-running">RUNNING</span></div><div className="nx-agent-step done"><span>✓</span><div><b>Opened the storefront</b><small>Page loaded successfully</small></div><time>0.8s</time></div><div className="nx-agent-step done"><span>✓</span><div><b>Added item to cart</b><small>Cart count updated to 1</small></div><time>1.4s</time></div><div className="nx-agent-step current"><span>↗</span><div><b>Proceeding to checkout</b><small>Observing page response…</small></div><time>LIVE</time></div><div className="nx-agent-footer"><span>Evidence captured automatically</span><span>•••</span></div></div>
-          <div className="nx-visual-index">01 — AUTONOMOUS BROWSER EXECUTION</div>
+          <div className="nx-agent-card"><div className="nx-agent-heading"><span className="nx-agent-icon">✳</span><span><b>Browser agent</b><small>Checkout journey</small></span><span className="nx-agent-running">EXAMPLE</span></div><div className="nx-agent-step"><span>01</span><div><b>Open the storefront</b><small>Example browser action</small></div><time>STEP</time></div><div className="nx-agent-step"><span>02</span><div><b>Add an item to the cart</b><small>Example interaction to verify</small></div><time>STEP</time></div><div className="nx-agent-step"><span>03</span><div><b>Continue to checkout</b><small>Example expected journey</small></div><time>STEP</time></div><div className="nx-agent-footer"><span>Illustrative interface — not a live run</span><span>•••</span></div></div>
+          <div className="nx-visual-index">01 — ILLUSTRATIVE BROWSER JOURNEY</div>
         </div>
         <div className="nx-hero-bottom"><span>QUALITY THAT MOVES AT PRODUCT SPEED</span><span>EXPLORE &nbsp; / &nbsp; VERIFY &nbsp; / &nbsp; UNDERSTAND</span></div>
       </section>
@@ -47,7 +47,7 @@ export default function Home() {
 
       <section className="nx-principles" id="principles"><div className="nx-principles-intro"><span className="nx-overline">BUILT FOR TRUST</span><h2>Automation is useful.<br/><em>Proof is essential.</em></h2><p>Nexora keeps the work visible, so teams can understand the outcome instead of blindly trusting a status badge.</p><Link href="/workspace/" className="nx-inline-link">Explore the workspace <span>↗</span></Link></div><div className="nx-principle-list"><article><span> A / 01</span><div><h3>See what happened</h3><p>Follow the browser steps and inspect captured screenshots from the run.</p></div><b>↗</b></article><article><span> B / 02</span><div><h3>Keep judgment grounded</h3><p>Results distinguish confirmed outcomes from cases that need human validation.</p></div><b>↗</b></article><article><span> C / 03</span><div><h3>Recover with context</h3><p>Review recovery actions and the evidence around them—not just the final status.</p></div><b>↗</b></article></div></section>
 
-      <section className="nx-final-cta"><span className="nx-overline">YOUR NEXT TEST STARTS HERE</span><h2>Make the next release<br/><em>one you can trust.</em></h2><p>Bring a user journey. Nexora will take it from there.</p><Link href="/workspace/" className="nx-primary-cta">Open Nexora workspace <span>↗</span></Link></section>
+      <section className="nx-final-cta"><span className="nx-overline">YOUR NEXT TEST STARTS HERE</span><h2>Make the next release<br/><em>one you can trust.</em></h2><p>Bring a user journey. Explore it, then inspect what happened.</p><Link href="/workspace/" className="nx-primary-cta">Open Nexora workspace <span>↗</span></Link></section>
       <footer className="nx-footer"><Link className="nx-site-logo" href="/">Nexora<span>.</span></Link><span>Autonomous quality engineering</span><div><a href="#product">Product</a><a href="#workflow">How it works</a><Link href="/workspace/">Workspace ↗</Link></div><small>© {new Date().getFullYear()} Nexora</small></footer>
     </main>
   );
