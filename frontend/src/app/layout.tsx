@@ -7,8 +7,8 @@ import "./marketing.css";
 
 
 export const metadata: Metadata = {
-  title: "Nexora — Your AI QA Teammate",
-  description: "Talk to your AI QA teammate. Describe a user journey and watch Nexora explore, verify, and report with browser evidence.",
+  title: "Nexora — Autonomous Quality Engineering",
+  description: "Describe a user journey. Nexora explores it in a real browser and returns an inspectable record of steps, screenshots, and evidence.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
