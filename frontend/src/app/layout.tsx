@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import "./mvp.css";
 import "./monochrome.css";
+import "./marketing.css";
 
 
 export const metadata: Metadata = {
