@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ScrollDecomposition from "../components/ScrollDecomposition";
 
 const capabilities = [
   { number: "01", title: "Describe the journey", body: "Write the outcome in plain language. No brittle scripts or selector maintenance to get started." },
@@ -39,6 +40,8 @@ export default function Home() {
       </section>
 
       <section className="nx-strip" id="product"><div><span className="nx-strip-number">01 / THE IDEA</span><h2>Testing should follow<br/>the user, not the script.</h2></div><p>Modern interfaces change constantly. Nexora is built around the thing that matters: whether a real user can complete the journey you care about. It turns a plain-language goal into browser activity you can inspect—not a black-box green check.</p></section>
+
+      <ScrollDecomposition />
 
       <section className="nx-workflow" id="workflow"><div className="nx-section-heading"><div><span className="nx-overline">A CLEARER WAY TO VERIFY</span><h2>From intention<br/>to evidence.</h2></div><p>One focused workflow. A visible trail from the request to the result.</p></div><div className="nx-steps">{capabilities.map(item => <article className="nx-step" key={item.number}><span className="nx-step-number">{item.number}</span><div className="nx-step-rule"/><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></section>
 
