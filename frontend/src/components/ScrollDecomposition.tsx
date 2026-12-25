@@ -10,7 +10,7 @@ const tests = [
 ];
 
 export default function ScrollDecomposition() {
-  const root = useRef<HTMLElement>(null);
+  const root = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
