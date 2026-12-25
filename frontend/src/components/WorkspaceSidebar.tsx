@@ -5,7 +5,8 @@ import { usePathname } from "next/navigation";
 
 const commands = [
   { label: "Browser Automation", detail: "Launch and monitor the autonomous browser agent", href: "/workspace/" },
-  { label: "Test history", detail: "Search executions and inspect evidence", href: "/runs/" },
+  { label: "Testing", detail: "Create, organize and execute reusable test cases", href: "/test-cases/" },
+  { label: "Test History", detail: "Search executions and inspect evidence", href: "/runs/" },
   { label: "PocketQA", detail: "Manage paired devices and remote runs", href: "/pocket/" },
   { label: "Compare", detail: "Compare original and proposed interfaces", href: "/twin/" },
   { label: "Settings", detail: "Manage your account profile", href: "/settings/" },
@@ -18,11 +19,11 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
   onSignOut?: () => void;
   accountEmail?: string | null;
 }) {
-  const pathname = (usePathname() || "/").replace(/\/+$/, "") || "/";
+  const pathname = (usePathname() || "/").replace(/\\/+$/, "") || "/";
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [query, setQuery] = useState("");
   const isCurrent = (href: string) => {
-    const target = href.replace(/\/+$/, "") || "/";
+    const target = href.replace(/\\/+$/, "") || "/";
     return target === "/" ? pathname === "/" : pathname === target || pathname.startsWith(target + "/");
   };
   const filtered = useMemo(() => commands.filter(item =>
@@ -56,7 +57,7 @@ export default function WorkspaceSidebar({ onNew, onSignOut, accountEmail }: {
           <span className="tf-brand-wordmark">Nexora</span>
         </a>
         <nav className="tf-top-links" aria-label="Primary navigation">
-          {commands.map(item => <a key={item.href} href={item.href} className="tf-top-link" aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label === "Compare" ? "Compare" : item.label}</a>)}
+          {commands.map(item => <a key={item.href} href={item.href} className="tf-top-link" aria-current={isCurrent(item.href) ? "page" : undefined}>{item.label}</a>)}
         </nav>
         <div className="tf-top-actions">
           <button className="tf-command-trigger" type="button" onClick={() => { setPaletteOpen(true); setQuery(""); }} aria-haspopup="dialog" aria-label="Open command palette">⌕ <span>Search</span> <kbd>Ctrl K</kbd></button>
