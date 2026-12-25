@@ -196,3 +196,40 @@ html:has(.nx-site),body:has(.nx-site){height:auto!important;min-height:100%;over
  .nx-decompose-sticky{position:relative!important;height:auto!important;min-height:0!important}
  .nx-code-stack,.nx-engine-core{opacity:1!important}
 }
+
+
+/* Final CTA and engine surfaces: remove dead-black blocks and close vertical rhythm. */
+.nx-site a.nx-primary-cta,
+.nx-site a.nx-primary-cta:visited {
+  color: #171717 !important;
+  background: #f1f1ef;
+  border: 1px solid #d1d1cd;
+  box-shadow: 0 5px 16px #00000008;
+}
+.nx-site a.nx-primary-cta:hover {
+  color: #111 !important;
+  background: #e8e8e5;
+  border-color: #bdbdb8;
+  transform: translateY(-1px);
+}
+.nx-final-cta h2 { margin: 15px 0 10px; }
+.nx-final-cta > p { margin-bottom: 18px; }
+.nx-final-cta { padding-top: clamp(82px, 9vw, 112px); padding-bottom: clamp(82px, 9vw, 112px); }
+.nx-stage-button {
+  background: #e7e7e4;
+  color: #171717;
+  border: 1px solid #d2d2ce;
+}
+.nx-engine-core {
+  background: #f1f1ef;
+  color: #171717;
+  border: 1px solid #d2d2ce;
+  box-shadow: 0 18px 48px #0000000d;
+}
+.nx-engine-core-mark { border-color: #b8b8b2; }
+.nx-engine-core > small { color: #666; }
+.nx-engine-core > div i { color: #777; }
+@media (max-width: 600px) {
+  .nx-final-cta h2 { margin: 13px 0 9px; }
+  .nx-final-cta > p { margin-bottom: 16px; }
+}
