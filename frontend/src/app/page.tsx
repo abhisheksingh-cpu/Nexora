@@ -34,7 +34,7 @@ export default function Home() {
             </div>
           </div>
           <div className="nx-agent-card"><div className="nx-agent-heading"><span className="nx-agent-icon">✳</span><span><b>Browser agent</b><small>Checkout journey</small></span><span className="nx-agent-running">EXAMPLE</span></div><div className="nx-agent-step"><span>01</span><div><b>Open the storefront</b><small>Example browser action</small></div><time>STEP</time></div><div className="nx-agent-step"><span>02</span><div><b>Add an item to the cart</b><small>Example interaction to verify</small></div><time>STEP</time></div><div className="nx-agent-step"><span>03</span><div><b>Continue to checkout</b><small>Example expected journey</small></div><time>STEP</time></div><div className="nx-agent-footer"><span>Illustrative interface — not a live run</span><span>•••</span></div></div>
-          <div className="nx-visual-index">01 — AUTONOMOUS BROWSER EXECUTION</div>
+          <div className="nx-visual-index">01 — ILLUSTRATIVE BROWSER JOURNEY</div>
         </div>
         <div className="nx-hero-bottom"><span>QUALITY THAT MOVES AT PRODUCT SPEED</span><span>EXPLORE &nbsp; / &nbsp; VERIFY &nbsp; / &nbsp; UNDERSTAND</span></div>
       </section>
