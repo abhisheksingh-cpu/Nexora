@@ -1,226 +1,51 @@
-"use client";
+import Link from "next/link";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ApiError, cancelRun, fetchRunRecording, deleteRunRecording, getAccountSession, loginAccount, registerAccount, logoutAccount, type AccountSession } from "@/lib/api";
-import AuthScreen from "@/components/AuthScreen";
-import WorkspaceSidebar from "@/components/WorkspaceSidebar";
-import RunForm from "@/components/RunForm";
-import { useConfig } from "@/hooks/useConfig";
-import { useRunStream } from "@/hooks/useRunStream";
-import { useRuns } from "@/hooks/useRuns";
-import Screenshot from "@/components/Screenshot";
-import StatusBadge from "@/components/StatusBadge";
-import ApprovalBanner from "@/components/ApprovalBanner";
-import BrowserAlerts from "@/components/BrowserAlerts";
-import { describeStep, timeAgo } from "@/lib/format";
-import RunExports from "@/components/RunExports";
+const capabilities = [
+  { number: "01", title: "Describe the journey", body: "Write the outcome in plain language. No brittle scripts or selector maintenance to get started." },
+  { number: "02", title: "Let the browser work", body: "Nexora navigates the real interface, observes what changes, and records the journey as it happens." },
+  { number: "03", title: "Review the evidence", body: "Inspect steps, screenshots, recoveries and a transparent result before you ship." },
+];
 
 export default function Home() {
-  const config = useConfig();
-  const [account, setAccount] = useState<AccountSession | null>(null);
-  const [sessionReady, setSessionReady] = useState(false);
-  const [sessionError, setSessionError] = useState("");
-  const [authMode, setAuthMode] = useState<"login" | "register">("login");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [workspaceName, setWorkspaceName] = useState("My workspace");
-  const [newSessionVersion, setNewSessionVersion] = useState(0);
-  const [authError, setAuthError] = useState("");
-  const [authBusy, setAuthBusy] = useState(false);
-  const [url, setUrl] = useState("");
-  const [goal, setGoal] = useState("");
-  const [selectedRun, setSelectedRun] = useState<string | null>(null);
-  const [logFilter, setLogFilter] = useState("");
-  const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
-  const [recordingLoading, setRecordingLoading] = useState(false);
-
-  const checkSession = useCallback(async () => {
-    setSessionReady(false);
-    setSessionError("");
-    try {
-      setAccount(await getAccountSession());
-    } catch (error) {
-      if (error instanceof ApiError && error.status === 401) setAccount(null);
-      else setSessionError(error instanceof Error ? error.message : "Could not connect to Nexora.");
-    } finally { setSessionReady(true); }
-  }, []);
-
-  useEffect(() => {
-    if (config && !config.demo_mode) void checkSession();
-    else if (config?.demo_mode) setSessionReady(true);
-  }, [config, checkSession]);
-
-  const hasAccess = config?.demo_mode === true || (sessionReady && account !== null);
-  const { runs, refresh } = useRuns(5000, hasAccess);
-  const runState = useRunStream(hasAccess ? selectedRun : null, refresh);
-  const active = runState.status === "running" || runState.status === "queued" || runState.status === "needs_approval";
-  const latestScreenshot = runState.live?.screenshotUrl || [...runState.steps].reverse().find((step) => step.screenshot_url)?.screenshot_url || "";
-  useEffect(() => {
-    let cancelled = false;
-    let objectUrl: string | null = null;
-    setRecordingUrl(null);
-    const terminal = runState.status !== null && ["passed", "failed", "inconclusive", "error", "cancelled"].includes(runState.status);
-    if (selectedRun && terminal) {
-      setRecordingLoading(true);
-      void fetchRunRecording(selectedRun).then((blob) => {
-        if (cancelled) return;
-        objectUrl = URL.createObjectURL(blob);
-        setRecordingUrl(objectUrl);
-      }).catch(() => {
-        if (!cancelled) setRecordingUrl(null);
-      }).finally(() => {
-        if (!cancelled) setRecordingLoading(false);
-      });
-    } else {
-      setRecordingLoading(false);
-    }
-    return () => {
-      cancelled = true;
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-    };
-  }, [selectedRun, runState.status]);
-
-  async function submitAuth(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (authBusy) return;
-    setAuthError(""); setAuthBusy(true);
-    try {
-      const result = authMode === "login" ? await loginAccount(email, password) : await registerAccount(email, password, workspaceName);
-      setAccount(result); setPassword("");
-    } catch (error) { setAuthError(error instanceof Error ? error.message : "Could not sign in."); }
-    finally { setAuthBusy(false); }
-  }
-
-  async function signOut() {
-    try {
-      await logoutAccount(); setAccount(null); setSelectedRun(null);
-      setAuthMode("login"); setPassword(""); setAuthError(""); setGoal(""); setUrl("");
-    } catch (error) { setAuthError(error instanceof Error ? error.message : "Could not sign out. Try again."); }
-  }
-
-  if (!config || (!config.demo_mode && !sessionReady)) return <main className="tf-loading"><div><strong className="tf-loading-wordmark">Nexora</strong><span className="tf-spinner"/><p>Loading Nexora...</p></div></main>;
-  if (sessionError) return <main className="tf-auth"><div className="tf-auth-brand"><span className="tf-brand-copy"><strong>Nexora</strong><small>Autonomous Quality Engineering</small></span></div><p role="alert">{sessionError}</p><button onClick={() => void checkSession()}>Try again</button></main>;
-  if (!config.demo_mode && !account) return <AuthScreen
-    mode={authMode} email={email} password={password} workspaceName={workspaceName}
-    error={authError} busy={authBusy} onEmail={setEmail} onPassword={setPassword}
-    onWorkspace={setWorkspaceName} onSubmit={submitAuth}
-    onSwitch={() => { setAuthMode(current => current === "login" ? "register" : "login"); setAuthError(""); setPassword(""); }} />;
-
   return (
-    <main className="tf-app-shell">
-      <WorkspaceSidebar selected={selectedRun}
-        onNew={() => { setSelectedRun(null); setGoal(""); setUrl(""); setNewSessionVersion(value => value + 1); }}
-        onSelect={(id, target) => { setSelectedRun(id); setUrl(target); setGoal(""); }}
-        onSignOut={account ? () => void signOut() : undefined}
-        accountEmail={account?.user.email ?? null} />
+    <main className="nx-site">
+      <nav className="nx-site-nav" aria-label="Main navigation">
+        <Link className="nx-site-logo" href="/">Nexora<span>.</span></Link>
+        <div className="nx-site-nav-links"><a href="#product">Product</a><a href="#workflow">How it works</a><a href="#principles">Why Nexora</a></div>
+        <Link className="nx-site-nav-cta" href="/workspace/">Open workspace <span aria-hidden="true">↗</span></Link>
+      </nav>
 
-      <section className={selectedRun ? "tf-center tf-run-mode" : "tf-center tf-home-mode"}>
-        {!selectedRun ? (
-          <div className="tf-home-content">
-            <header className="tf-home-heading">
-              <span className="tf-home-eyebrow">Autonomous quality workspace</span>
-              <h1>Make every journey work.</h1>
-              <p>{config.demo_mode ? "Choose a guided scenario. Nexora runs it against a safe sample shop and returns browser evidence." : "Describe what matters. Nexora explores, checks, and brings back evidence."}</p>
-            </header>
-
-            {authError && <p role="alert">{authError}</p>}
-            <div className="tf-home-composer">
-              <RunForm key={newSessionVersion} suggestedGoal={goal} demoMode={config.demo_mode} scenarios={config.scenarios} onCreated={(runId) => { setSelectedRun(runId); void refresh(); }} />
+      <section className="nx-hero">
+        <div className="nx-hero-copy">
+          <div className="nx-overline"><span className="nx-live-dot" /> AUTONOMOUS QUALITY ENGINEERING</div>
+          <h1>Ship with confidence.<br/><em>Not crossed fingers.</em></h1>
+          <p className="nx-hero-lede">Your browser QA teammate. Describe a user journey, let Nexora explore it, and get a clear record of what actually happened.</p>
+          <div className="nx-hero-actions"><Link className="nx-primary-cta" href="/workspace/">Start testing <span aria-hidden="true">↗</span></Link><a className="nx-text-cta" href="#workflow">See how it works <span aria-hidden="true">↓</span></a></div>
+          <div className="nx-hero-proof"><span className="nx-proof-mark">◎</span><span>Real browser journeys</span><i/><span>Evidence-led results</span><i/><span>Human oversight</span></div>
+        </div>
+        <div className="nx-hero-visual" aria-label="Illustration of an autonomous browser test with recorded evidence">
+          <div className="nx-visual-top"><span><b/> NEXORA / LIVE SESSION</span><span className="nx-visual-status">● RECORDING</span></div>
+          <div className="nx-browser">
+            <div className="nx-browser-bar"><span>◦ &nbsp;◦ &nbsp;◦</span><div>demo.store / checkout</div><span>↗</span></div>
+            <div className="nx-store">
+              <div className="nx-store-nav"><b>northstar</b><span>SHOP &nbsp; JOURNAL &nbsp; BAG (1)</span></div>
+              <div className="nx-store-body"><div><small>YOUR CART / 01 ITEM</small><h3>Everyday<br/>essentials.</h3><p>Thoughtfully made for the everyday.</p><div className="nx-product-line"><span>Canvas tote</span><b>$28.00</b></div><div className="nx-checkout">Continue to checkout <span>→</span></div></div><div className="nx-product-art"><div className="nx-tote"><span>n.</span></div></div></div>
             </div>
-
-            <section className="tf-home-tools" aria-label="Nexora tools">
-              <div className="tf-home-tools-heading"><span className="tf-section-kicker">MORE WAYS TO TEST</span><h2>One workspace. More coverage.</h2><p>Continue testing from your phone or compare a proposed UI change before it ships.</p></div>
-              <div className="tf-home-tools-grid">
-                <a className="tf-home-tool-card" href="/pocket/"><span className="tf-home-tool-icon" aria-hidden="true">↗</span><span><b>PocketQA</b><small>Pair your phone, monitor runs, review screenshots and manage approvals.</small></span><span className="tf-home-tool-arrow" aria-hidden="true">→</span></a>
-                <a className="tf-home-tool-card" href="/twin/"><span className="tf-home-tool-icon" aria-hidden="true">⇄</span><span><b>UI comparison</b><small>Run the same journey against original and proposed interfaces.</small></span><span className="tf-home-tool-arrow" aria-hidden="true">→</span></a>
-              </div>
-            </section>
-
-            <section className="tf-recent-executions" aria-labelledby="tf-recent-heading">
-              <div className="tf-recent-heading">
-                <div><span className="tf-section-kicker">WORKSPACE ACTIVITY</span><h2 id="tf-recent-heading">Recent executions</h2></div>
-                <a className="tf-view-all-runs" href="/runs/">View all runs <span aria-hidden="true">→</span></a>
-              </div>
-              {runs.length ? (
-                <div className="tf-recent-list">
-                  {runs.slice(0, 4).map((run) => (
-                    <button type="button" className="tf-recent-row" key={run.id} onClick={() => { setSelectedRun(run.id); setUrl(run.url); setGoal(""); }}>
-                      <span className="tf-recent-mark" aria-hidden="true">↗</span>
-                      <span className="tf-recent-copy"><b>{run.goal}</b><small>{run.url}</small></span>
-                      <StatusBadge status={run.status} />
-                      <time>{timeAgo(run.created_at)}</time>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="tf-recent-empty"><span aria-hidden="true">◷</span><div><b>Your test history will appear here</b><p>Prepare your first verification run to start building an execution record.</p></div></div>
-              )}
-            </section>
           </div>
-        ) : (
-          <>
-            <header className="tf-session-top">
-              <div className="tf-session-name"><span className="tf-status-dot" />{runState.goal || goal || "Browser session"} <span className="tf-web-chip">◎ Web</span></div>
-              {(runState.outcome?.est_cost_usd != null || active) && <div className="tf-top-meta">{runState.outcome?.est_cost_usd != null ? "$" + runState.outcome.est_cost_usd.toFixed(4) : ""} {active && selectedRun && <button className="tf-stop-run" onClick={() => void cancelRun(selectedRun).catch(() => undefined)} title="Stop browser run">■</button>}</div>}
-            </header>
-            <div className="tf-conversation">
-              <div className="tf-run-feed">
-                <div className="tf-user-prompt">{runState.goal || goal || "Starting browser task..."}</div>
-                <div className="tf-feed-line"><span>◇</span><div><b>Browser session</b><p>Opened {runState.url || url || "the requested website"}</p></div></div>
-                {runState.steps.map((step) => (
-                  <div className="tf-feed-line" key={step.index}>
-                    <span className="tf-play">▷</span><div className="tf-feed-content">
-                      <div className="tf-step-heading">{describeStep(step)} {step.status === "failed" ? <em>Failed</em> : step.healed ? <em>Recovered</em> : null}</div>
-                      {step.reasoning && <p>{step.reasoning}</p>}
-                      {step.error && <p className="tf-error-text">{step.error}</p>}
-                      {step.evidence && <p className="tf-evidence">Verified: {step.evidence}</p>}
-                      {step.screenshot_url && <details className="tf-step-evidence"><summary>View screenshot evidence</summary><Screenshot url={step.screenshot_url} alt={"Screenshot after step " + step.index} className="tf-step-screenshot" link /> </details>}
-                    </div>
-                  </div>
-                ))}
-                {runState.live && <div className="tf-feed-line tf-working"><span>▷</span><div><b>{runState.live.action ? describeStep({action:runState.live.action.action,element_label:runState.live.action.element_label,value_display:runState.live.action.value}) : "Observing the page and planning the next action"}</b><p>{runState.live.action?.reasoning || "Reading the current page..."}</p></div></div>}
-                {runState.approval && <ApprovalBanner runId={selectedRun} approval={runState.approval} />}
-                {runState.outcome && (
-                  <div className="tf-final">
-                    <StatusBadge status={runState.outcome.status} />
-                    <b>{runState.outcome.summary}</b>
-                    <small>{runState.outcome.steps} steps · {runState.outcome.heals} recoveries · {runState.outcome.duration_seconds.toFixed(1)} seconds</small>
-                  </div>
-                )}
-                {runState.outcome && <RunExports runId={selectedRun} />}
-                {runState.outcome && (runState.outcome.status === "inconclusive" || runState.outcome.bug) && (
-                  <div role="alert" className="rounded-lg border border-amber-400 bg-amber-50 p-4">
-                    <b className="text-amber-950">Human validation required</b>
-                    <p className="mt-1 text-sm text-amber-900">Nexora cannot independently establish this result. Review the recorded steps and screenshots before treating it as a confirmed pass or a website defect.</p>
-                  </div>
-                )}
-                {runState.connection === "reconnecting" && <p className="tf-muted">Reconnecting to browser session...</p>}
-                {runState.connection === "closed" && active && <p className="tf-error-text">The live event stream closed. Check the session or start another run.</p>}
-              </div>
-            </div>
-          </>
-        )}
+          <div className="nx-agent-card"><div className="nx-agent-heading"><span className="nx-agent-icon">✳</span><span><b>Browser agent</b><small>Checkout journey</small></span><span className="nx-agent-running">RUNNING</span></div><div className="nx-agent-step done"><span>✓</span><div><b>Opened the storefront</b><small>Page loaded successfully</small></div><time>0.8s</time></div><div className="nx-agent-step done"><span>✓</span><div><b>Added item to cart</b><small>Cart count updated to 1</small></div><time>1.4s</time></div><div className="nx-agent-step current"><span>↗</span><div><b>Proceeding to checkout</b><small>Observing page response…</small></div><time>LIVE</time></div><div className="nx-agent-footer"><span>Evidence captured automatically</span><span>•••</span></div></div>
+          <div className="nx-visual-index">01 — AUTONOMOUS BROWSER EXECUTION</div>
+        </div>
+        <div className="nx-hero-bottom"><span>QUALITY THAT MOVES AT PRODUCT SPEED</span><span>EXPLORE &nbsp; / &nbsp; VERIFY &nbsp; / &nbsp; UNDERSTAND</span></div>
       </section>
 
-      {selectedRun && (
-        <section className="tf-right">
-          <div className="tf-browser-panel">
-              <h2>Live browser</h2>
-              <div className="tf-browser-frame">
-                <div className="tf-browser-toolbar"><span>{runState.steps.at(-1)?.url || runState.url || url || "Browser preview"}</span></div>
-                {recordingUrl ? <video className="tf-browser-video" src={recordingUrl} controls playsInline preload="metadata" aria-label="Temporary recording of this browser task" /> : latestScreenshot ? <Screenshot url={latestScreenshot} alt="Latest live browser screenshot" className="tf-browser-image" link={false} /> : <div className="tf-browser-empty"><span>▣</span><b>{recordingLoading ? "Preparing task recording…" : "Your browser will appear here"}</b><p>{recordingLoading ? "Finalizing the temporary browser recording." : "Start a session to watch Nexora browse a website."}</p></div>}
-              </div>
-              <div className="tf-devtools">
-                <h3 className="tf-devtools-heading">Activity</h3>
-                <label className="tf-log-filter">⌕ <input aria-label="Filter logs" value={logFilter} onChange={(event) => setLogFilter(event.target.value)} placeholder="Filter recorded steps" /></label>
-                <div className="tf-log-table"><div className="tf-log-head"><span>Step</span><span>Level</span><span>Message</span></div>
-                  {runState.steps.slice(-12).filter((step) => !logFilter.trim() || describeStep(step).toLowerCase().includes(logFilter.toLowerCase()) || (step.error || "").toLowerCase().includes(logFilter.toLowerCase())).map((step) => <div className="tf-log-row" key={step.index}><span>{step.index}</span><span>{step.status === "failed" ? "ERROR" : "LOG"}</span><span>{describeStep(step)}</span></div>)}
-                  {!runState.steps.length && <p>No recorded browser steps yet.</p>}{runState.steps.length > 0 && !runState.steps.some((step) => !logFilter.trim() || describeStep(step).toLowerCase().includes(logFilter.toLowerCase()) || (step.error || "").toLowerCase().includes(logFilter.toLowerCase())) && <p>No recorded steps match this filter.</p>}
-                </div>
-              </div>
-            </div>
-        </section>
-      )}
+      <section className="nx-strip" id="product"><div><span className="nx-strip-number">01 / THE IDEA</span><h2>Testing should follow<br/>the user, not the script.</h2></div><p>Modern interfaces change constantly. Nexora is built around the thing that matters: whether a real user can complete the journey you care about. It turns a plain-language goal into browser activity you can inspect—not a black-box green check.</p></section>
+
+      <section className="nx-workflow" id="workflow"><div className="nx-section-heading"><div><span className="nx-overline">A CLEARER WAY TO VERIFY</span><h2>From intention<br/>to evidence.</h2></div><p>One focused workflow. A visible trail from the request to the result.</p></div><div className="nx-steps">{capabilities.map(item => <article className="nx-step" key={item.number}><span className="nx-step-number">{item.number}</span><div className="nx-step-rule"/><h3>{item.title}</h3><p>{item.body}</p></article>)}</div></section>
+
+      <section className="nx-principles" id="principles"><div className="nx-principles-intro"><span className="nx-overline">BUILT FOR TRUST</span><h2>Automation is useful.<br/><em>Proof is essential.</em></h2><p>Nexora keeps the work visible, so teams can understand the outcome instead of blindly trusting a status badge.</p><Link href="/workspace/" className="nx-inline-link">Explore the workspace <span>↗</span></Link></div><div className="nx-principle-list"><article><span> A / 01</span><div><h3>See what happened</h3><p>Follow the browser steps and inspect captured screenshots from the run.</p></div><b>↗</b></article><article><span> B / 02</span><div><h3>Keep judgment grounded</h3><p>Results distinguish confirmed outcomes from cases that need human validation.</p></div><b>↗</b></article><article><span> C / 03</span><div><h3>Recover with context</h3><p>Review recovery actions and the evidence around them—not just the final status.</p></div><b>↗</b></article></div></section>
+
+      <section className="nx-final-cta"><span className="nx-overline">YOUR NEXT TEST STARTS HERE</span><h2>Make the next release<br/><em>one you can trust.</em></h2><p>Bring a user journey. Nexora will take it from there.</p><Link href="/workspace/" className="nx-primary-cta">Open Nexora workspace <span>↗</span></Link></section>
+      <footer className="nx-footer"><Link className="nx-site-logo" href="/">Nexora<span>.</span></Link><span>Autonomous quality engineering</span><div><a href="#product">Product</a><a href="#workflow">How it works</a><Link href="/workspace/">Workspace ↗</Link></div><small>© {new Date().getFullYear()} Nexora</small></footer>
     </main>
   );
 }
