@@ -784,7 +784,7 @@ button:disabled { cursor: not-allowed !important; opacity: .55 !important; }
     padding-top: clamp(78px, 7vw, 96px);
     padding-bottom: clamp(78px, 7vw, 96px);
   }
-  .nx-decompose { height: 220vh; }
+  /* Preserve the full pinned scroll distance; the UI audit verifies all four phases. */
   .nx-decompose-sticky { min-height: 580px; padding-top: 6vh; padding-bottom: 6vh; }
   .nx-workflow { padding-top: 92px; padding-bottom: 92px; }
   .nx-principles { padding-top: 88px; padding-bottom: 88px; }
