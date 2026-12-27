@@ -769,3 +769,80 @@ button:disabled { cursor: not-allowed !important; opacity: .55 !important; }
  .nx-runs-list .tf-session-session-time { grid-column:2; }
  .nx-runs-detail { padding:14px; }
 }
+
+
+/* Desktop-only landing refinement. The approved mobile composition is intentionally untouched. */
+@media (min-width: 851px) {
+  .nx-hero {
+    padding-top: clamp(52px, 6vw, 84px);
+    column-gap: clamp(34px, 4vw, 62px);
+  }
+  .nx-hero-copy { padding-bottom: 68px; }
+  .nx-hero-visual { min-height: 440px; padding-bottom: 44px; }
+  .nx-agent-card { bottom: 8px; }
+  .nx-strip {
+    padding-top: clamp(78px, 7vw, 96px);
+    padding-bottom: clamp(78px, 7vw, 96px);
+  }
+  /* Preserve the full pinned scroll distance; the UI audit verifies all four phases. */
+  .nx-decompose-sticky { min-height: 580px; padding-top: 6vh; padding-bottom: 6vh; }
+  .nx-workflow { padding-top: 92px; padding-bottom: 92px; }
+  .nx-principles { padding-top: 88px; padding-bottom: 88px; }
+  .nx-final-cta { padding-top: 88px; padding-bottom: 88px; }
+
+  .nx-site .nx-hero-actions > .nx-primary-cta,
+  .nx-site .nx-final-cta > .nx-primary-cta {
+    color: #20201e !important;
+    background: #efefed !important;
+    border: 1px solid #cececa !important;
+    box-shadow: 0 5px 16px rgb(0 0 0 / 5%);
+  }
+  .nx-site .nx-hero-actions > .nx-primary-cta:hover,
+  .nx-site .nx-final-cta > .nx-primary-cta:hover {
+    color: #111 !important;
+    background: #e6e6e3 !important;
+    border-color: #b8b8b2 !important;
+  }
+  .nx-checkout {
+    color: #20201e;
+    background: #e8e8e5;
+    border: 1px solid #d1d1cc;
+  }
+  .nx-test-status { background: #555; }
+  .nx-decompose-progress span { background: #555; }
+  .nx-stage-button {
+    background: #e8e8e5;
+    color: #20201e;
+    border-color: #d1d1cc;
+  }
+}
+
+.tf-settings-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tf-settings-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid #d5d5d5;
+  border-radius: 7px;
+  color: #222 !important;
+  background: #fafafa;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background .16s ease, border-color .16s ease;
+}
+.tf-settings-dashboard-link:hover {
+  background: #f0f0f0;
+  border-color: #aaa;
+}
+@media (max-width: 420px) {
+  .tf-settings-topbar { align-items: flex-start; }
+  .tf-settings-dashboard-link { min-height: 38px; padding: 8px 10px; font-size: 12px; }
+}
