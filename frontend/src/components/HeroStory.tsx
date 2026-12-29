@@ -72,7 +72,7 @@ export default function HeroStory() {
           <div className="nx-story-pipeline">{["UNDERSTAND","EXPLORE","EXECUTE","VERIFY","REPORT"].map((v,i)=><div key={v} className={i<=Math.floor(phase*5)?"reached":""}><span>{String(i+1).padStart(2,"0")}</span><b>{v}</b></div>)}</div>
           <div className="nx-story-failure"><span className="nx-story-alert">!</span><div><b>Expected confirmation not found</b><small>Assertion · checkout confirmation visible</small></div><strong>FAIL</strong></div>
           <div className="nx-story-evidence">{["Screenshot","Browser events","Assertions","Verdict"].map((v,i)=><div key={v}><span>{["▧","⌁","✓","◉"][i]}</span><b>{v}</b><small>{["step-04.png","12 events","3 passed · 1 failed","INCONCLUSIVE"][i]}</small></div>)}</div>
-          <div className="nx-story-timeline"><div className="nx-story-track"><span style={{width:`${Math.max(8,phase*100)}%`}}/></div>{["Open store","Add item","Open cart","Checkout","Confirm"].map((v,i)=><div key={v} className={i<=Math.floor(phase*5)?"reached":""}><i/ ><b>{v}</b><small>0{i+1}</small></div>)}</div>
+          <div className="nx-story-timeline"><div className="nx-story-track"><span style={{width:`${Math.max(8,phase*100)}%`}}/></div>{["Open store","Add item","Open cart","Checkout","Confirm"].map((v,i)=><div key={v} className={i<=Math.floor(phase*5)?"reached":""}><i /><b>{v}</b><small>0{i+1}</small></div>)}</div>
           <div className="nx-story-stage-foot"><span>ONE JOURNEY · SIX VIEWS</span><span>{scene.n} / 06</span></div>
         </div>
       </div>
