@@ -7,6 +7,8 @@ const commands = [
   { label: "Browser Automation", detail: "Launch and monitor the autonomous browser agent", href: "/workspace/" },
   { label: "Testing", detail: "Create, organize and execute reusable test cases", href: "/test-cases/" },
   { label: "Test History", detail: "Search executions and inspect evidence", href: "/runs/" },
+  { label: "Neural Map", detail: "Explore discovered application journeys", href: "/explore/" },
+  { label: "Quality Intelligence", detail: "Review quality signals and failure trends", href: "/analytics/" },
   { label: "PocketQA", detail: "Manage paired devices and remote runs", href: "/pocket/" },
   { label: "Compare", detail: "Compare original and proposed interfaces", href: "/twin/" },
   { label: "Settings", detail: "Manage your account profile", href: "/settings/" },
