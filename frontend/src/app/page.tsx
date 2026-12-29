@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ScrollDecomposition from "../components/ScrollDecomposition";
+import HeroStory from "../components/HeroStory";
 
 const capabilities = [
   { number: "01", title: "Describe the journey", body: "Write the outcome in plain language. No brittle scripts or selector maintenance to get started." },
@@ -22,10 +23,12 @@ export default function Home() {
           <h1>Ship with confidence.<br/><em>Not crossed fingers.</em></h1>
           <p className="nx-hero-lede">Your browser QA teammate. Describe a user journey, let Nexora explore it, and get a clear record of what actually happened.</p>
           <div className="nx-hero-actions"><Link className="nx-primary-cta" href="/workspace/">Start testing <span aria-hidden="true">↗</span></Link><a className="nx-text-cta" href="#workflow">See how it works <span aria-hidden="true">↓</span></a></div>
+          <div className="nx-hero-capabilities" aria-label="Nexora capabilities"><span><i>01</i> Natural-language goals</span><span><i>02</i> Real browser journeys</span><span><i>03</i> Evidence-led results</span></div>
           <div className="nx-hero-proof"><span className="nx-proof-mark">◎</span><span>Plain-language journeys</span><i/><span>Inspectable steps</span><i/><span>Evidence to review</span></div>
         </div>
         <div className="nx-hero-visual" aria-label="Illustration of an autonomous browser test with recorded evidence">
-          <div className="nx-visual-top"><span><b/> ILLUSTRATIVE PRODUCT JOURNEY</span><span className="nx-visual-status">EXAMPLE UI</span></div>
+          <div className="nx-visual-top"><span><b/> PRODUCT PREVIEW</span><span className="nx-visual-status">ILLUSTRATIVE · NOT A LIVE RUN</span></div>
+          <div className="nx-hero-session"><div className="nx-session-orb"><span/></div><div className="nx-session-copy"><b>Journey intelligence</b><small>From plain-language intent to verifiable browser steps</small></div><div className="nx-session-meta"><span>4</span><small>CHECKPOINTS</small></div><div className="nx-session-meta"><span>1</span><small>USER FLOW</small></div></div>
           <div className="nx-browser">
             <div className="nx-browser-bar"><span>◦ &nbsp;◦ &nbsp;◦</span><div>demo.store / checkout</div><span>↗</span></div>
             <div className="nx-store">
@@ -35,9 +38,12 @@ export default function Home() {
           </div>
           <div className="nx-agent-card"><div className="nx-agent-heading"><span className="nx-agent-icon">✳</span><span><b>Browser agent</b><small>Checkout journey</small></span><span className="nx-agent-running">EXAMPLE</span></div><div className="nx-agent-step"><span>01</span><div><b>Open the storefront</b><small>Example browser action</small></div><time>STEP</time></div><div className="nx-agent-step"><span>02</span><div><b>Add an item to the cart</b><small>Example interaction to verify</small></div><time>STEP</time></div><div className="nx-agent-step"><span>03</span><div><b>Continue to checkout</b><small>Example expected journey</small></div><time>STEP</time></div><div className="nx-agent-footer"><span>Illustrative interface — not a live run</span><span>•••</span></div></div>
           <div className="nx-visual-index">01 — ILLUSTRATIVE BROWSER JOURNEY</div>
+          <div className="nx-hero-evidence"><span className="nx-evidence-check">✓</span><div><b>Every action leaves a trail</b><small>Steps · screenshots · assertions · outcome</small></div><span className="nx-evidence-arrow">↗</span></div>
         </div>
         <div className="nx-hero-bottom"><span>QUALITY THAT MOVES AT PRODUCT SPEED</span><span>EXPLORE &nbsp; / &nbsp; VERIFY &nbsp; / &nbsp; UNDERSTAND</span></div>
       </section>
+
+      <HeroStory />
 
       <section className="nx-strip" id="product"><div><span className="nx-strip-number">01 / THE IDEA</span><h2>Testing should follow<br/>the user, not the script.</h2></div><p>Modern interfaces change constantly. Nexora is built around the thing that matters: whether a real user can complete the journey you care about. It turns a plain-language goal into browser activity you can inspect—not a black-box green check.</p></section>
 
