@@ -209,7 +209,7 @@ try {
   await settingsPage.getByRole("button", { name: "Save changes" }).click();
   await settingsPage.getByRole("status").filter({ hasText: "Profile saved." }).waitFor({ state: "visible" });
   await settingsPage.getByRole("link", { name: "Back to dashboard" }).click();
-  await settingsPage.waitForURL(new URL("/workspace/", baseUrl).toString());
+  await settingsPage.waitForURL(url => url.pathname.replace(/\\/+$/, "") === "/workspace");
   await settingsPage.locator(".tf-home-heading").waitFor({ state: "visible" });
   assert.match(await settingsPage.locator(".tf-home-heading").innerText(), /Make every journey work/i, "Settings dashboard navigation must open the actual workspace, not the marketing landing page.");
   await settingsPage.close();
