@@ -21,23 +21,27 @@ export default function WorkspaceIntelligence({ runs }: { runs: RunSummary[] }) 
 
   useEffect(() => {
     let active = true;
-    Promise.all([listExplorations(), fetchQualityInsights()])
-      .then(async ([history, insights]) => {
+    Promise.allSettled([listExplorations(), fetchQualityInsights()])
+      .then(async ([historyResult, insightsResult]) => {
         if (!active) return;
-        setExplorations(history);
-        setQuality(insights);
-        const latest = history[0];
-        if (latest) {
-          try {
-            const detail = await fetchExploration(latest.id);
-            if (active) setSelected(detail);
-          } catch {
-            // The history remains useful even if a detail record is unavailable.
+        if (historyResult.status === "fulfilled") {
+          const history = historyResult.value;
+          setExplorations(history);
+          const latest = history[0];
+          if (latest) {
+            try {
+              const detail = await fetchExploration(latest.id);
+              if (active) setSelected(detail);
+            } catch {
+              // The history remains useful even if a detail record is unavailable.
+            }
           }
         }
-      })
-      .catch((reason) => {
-        if (active) setError(reason instanceof Error ? reason.message : "Intelligence data is temporarily unavailable.");
+        if (insightsResult.status === "fulfilled") setQuality(insightsResult.value);
+        if (historyResult.status === "rejected" && insightsResult.status === "rejected") {
+          const reason = historyResult.reason;
+          setError(reason instanceof Error ? reason.message : "Intelligence data is temporarily unavailable.");
+        }
       })
       .finally(() => { if (active) setLoading(false); });
     return () => { active = false; };
