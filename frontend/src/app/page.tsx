@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ScrollDecomposition from "../components/ScrollDecomposition";
+import HeroStory from "../components/HeroStory";
 
 const capabilities = [
   { number: "01", title: "Describe the journey", body: "Write the outcome in plain language. No brittle scripts or selector maintenance to get started." },
@@ -41,6 +42,8 @@ export default function Home() {
         </div>
         <div className="nx-hero-bottom"><span>QUALITY THAT MOVES AT PRODUCT SPEED</span><span>EXPLORE &nbsp; / &nbsp; VERIFY &nbsp; / &nbsp; UNDERSTAND</span></div>
       </section>
+
+      <HeroStory />
 
       <section className="nx-strip" id="product"><div><span className="nx-strip-number">01 / THE IDEA</span><h2>Testing should follow<br/>the user, not the script.</h2></div><p>Modern interfaces change constantly. Nexora is built around the thing that matters: whether a real user can complete the journey you care about. It turns a plain-language goal into browser activity you can inspect—not a black-box green check.</p></section>
 
