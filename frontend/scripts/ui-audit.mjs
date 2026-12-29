@@ -58,7 +58,7 @@ try {
         stickyTop: sticky.top,
         stageRight: stage.right,
         viewportWidth: document.documentElement.clientWidth,
-        testPlanOpacity: opacity(".nx-stage-tests"),
+        testPlanOpacity: opacity(".nx-code-stack"),
         engineOpacity: opacity(".nx-engine-core"),
       };
     });
