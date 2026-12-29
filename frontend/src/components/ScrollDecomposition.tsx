@@ -75,7 +75,7 @@ export default function ScrollDecomposition() {
             </article>
           ))}
 
-          <div className="nx-code-stack" style={{ opacity: Math.max(0, Math.min(1, (progress - .44) / .28)) }}>
+          <div className="nx-code-stack" style={{ opacity: (() => { const t = Math.max(0, Math.min(1, (progress - .34) / .28)); return t * t * (3 - 2 * t); })() }}>
             <div className="nx-code-stack-head"><span>ILLUSTRATIVE PLAYWRIGHT STEPS</span><b>EXAMPLE CODE</b></div>
             {parts.map((part) => <div className="nx-code-row" key={part.id}><span>{part.id}</span><code>{part.code}</code></div>)}
             <div className="nx-code-stack-foot">Conceptual snippets · not generated from a live website</div>
