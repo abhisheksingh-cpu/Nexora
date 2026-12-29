@@ -69,7 +69,7 @@ export default function WorkspaceIntelligence({ runs }: { runs: RunSummary[] }) 
         <article><span>Explorations</span><strong>{loading ? "—" : explorations.length}</strong><small>Recorded discovery sessions</small></article>
       </div>
       <div className="nx-intelligence-grid">
-        <article className="nx-intelligence-panel nx-map-panel">
+        <article id="neural-map" className="nx-intelligence-panel nx-map-panel" style={{ scrollMarginTop: "96px" }}>
           <div className="nx-panel-title"><div><span>01 / APPLICATION KNOWLEDGE</span><h3>Neural Map</h3></div><a href="/explore/">Explore app →</a></div>
           {selected && mapNodes.length ? <>
             <div className="nx-map-canvas" aria-label="Observed page path from the latest exploration">
