@@ -176,6 +176,18 @@ try {
   await authPage.close();
 
   const settingsPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await settingsPage.route("**/api/config", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ demo_mode: true, replay: true, scenarios: [
+      { id: "checkout", title: "Sign up and check out", description: "Complete a sample purchase in the practice shop.", goal: "Complete the sample checkout." },
+      { id: "healing", title: "Self-healing locators", description: "Watch the shop regenerate element ids and observe locator recovery.", goal: "Observe locator healing." },
+      { id: "broken", title: "Find a bug", description: "Detect the intentionally broken checkout flow.", goal: "Find the checkout defect." }
+    ] }),
+  }));
+  await settingsPage.route("**/api/runs**", route => route.fulfill({
+    status: 200, contentType: "application/json", body: "[]"
+  }));
   let preferenceReads = 0;
   await settingsPage.route("**/api/auth/preferences", route => {
     if (route.request().method() === "GET") {
@@ -196,6 +208,10 @@ try {
   await settingsPage.getByLabel("First name").fill("Nexora");
   await settingsPage.getByRole("button", { name: "Save changes" }).click();
   await settingsPage.getByRole("status").filter({ hasText: "Profile saved." }).waitFor({ state: "visible" });
+  await settingsPage.getByRole("link", { name: "Back to dashboard" }).click();
+  await settingsPage.waitForURL(new URL("/workspace/", baseUrl).toString());
+  await settingsPage.locator(".tf-home-heading").waitFor({ state: "visible" });
+  assert.match(await settingsPage.locator(".tf-home-heading").innerText(), /Make every journey work/i, "Settings dashboard navigation must open the actual workspace, not the marketing landing page.");
   await settingsPage.close();
 
   const routes = [
