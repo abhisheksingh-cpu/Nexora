@@ -36,9 +36,10 @@ export default function ScrollDecomposition() {
     };
   }, []);
 
-  const phase = progress < 0.28 ? 0 : progress < 0.62 ? 1 : progress < 0.84 ? 2 : 3;
-  const split = Math.max(0, Math.min(1, (progress - 0.16) / 0.48));
-  const assemble = Math.max(0, Math.min(1, (progress - 0.72) / 0.25));
+  const phase = progress < 0.22 ? 0 : progress < 0.56 ? 1 : progress < 0.84 ? 2 : 3;
+  const smooth = (value: number) => { const t = Math.max(0, Math.min(1, value)); return t * t * (3 - 2 * t); };
+  const split = smooth((progress - 0.10) / 0.62);
+  const assemble = smooth((progress - 0.76) / 0.22);
   const browserTransform = `translate3d(${split * -38 + assemble * 38}px, ${split * -24 + assemble * 24}px, 0) rotateX(${split * 10 - assemble * 10}deg) rotateY(${split * -10 + assemble * 10}deg) scale(${1 - split * .1 + assemble * .1})`;
 
   return (
@@ -74,7 +75,7 @@ export default function ScrollDecomposition() {
             </article>
           ))}
 
-          <div className="nx-code-stack" style={{ opacity: Math.max(0, Math.min(1, (progress - .38) / .24)) }}>
+          <div className="nx-code-stack" style={{ opacity: Math.max(0, Math.min(1, (progress - .44) / .28)) }}>
             <div className="nx-code-stack-head"><span>ILLUSTRATIVE PLAYWRIGHT STEPS</span><b>EXAMPLE CODE</b></div>
             {parts.map((part) => <div className="nx-code-row" key={part.id}><span>{part.id}</span><code>{part.code}</code></div>)}
             <div className="nx-code-stack-foot">Conceptual snippets · not generated from a live website</div>
