@@ -14,6 +14,7 @@ import ApprovalBanner from "@/components/ApprovalBanner";
 import BrowserAlerts from "@/components/BrowserAlerts";
 import { describeStep, timeAgo } from "@/lib/format";
 import RunExports from "@/components/RunExports";
+import WorkspaceIntelligence from "@/components/WorkspaceIntelligence";
 
 export default function Home() {
   const config = useConfig();
@@ -135,6 +136,8 @@ export default function Home() {
                 <a className="tf-home-tool-card" href="/twin/"><span className="tf-home-tool-icon" aria-hidden="true">⇄</span><span><b>UI comparison</b><small>Run the same journey against original and proposed interfaces.</small></span><span className="tf-home-tool-arrow" aria-hidden="true">→</span></a>
               </div>
             </section>
+
+            <WorkspaceIntelligence runs={runs} />
 
             <section className="tf-recent-executions" aria-labelledby="tf-recent-heading">
               <div className="tf-recent-heading">
