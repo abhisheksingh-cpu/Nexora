@@ -233,3 +233,64 @@ html:has(.nx-site),body:has(.nx-site){height:auto!important;min-height:100%;over
   .nx-final-cta h2 { margin: 13px 0 9px; }
   .nx-final-cta > p { margin-bottom: 16px; }
 }
+
+
+/* Refined scroll decomposition: longer pacing, eased motion and restrained blue component accents. */
+.nx-decompose {
+  height: 320vh;
+  background:
+    radial-gradient(ellipse at 78% 48%, rgba(44, 112, 220, .035), transparent 42%),
+    #fff;
+}
+.nx-decompose-progress span {
+  background: linear-gradient(90deg, #8db8f5 0%, #3478d4 55%, #1759ad 100%);
+}
+.nx-decompose-labels span:nth-child(2) { color: #3478d4; }
+.nx-decompose-labels span:nth-child(3) { color: #6689b7; }
+.nx-stage-orbit {
+  border-color: rgba(52, 120, 212, .18);
+  box-shadow: 0 0 0 18px rgba(52, 120, 212, .018), 0 0 0 42px rgba(52, 120, 212, .012);
+}
+.nx-engine-part {
+  border-color: #c9d9ee;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #fff 0%, #f7faff 100%);
+  box-shadow: 0 16px 38px rgba(25, 76, 145, .10), 0 2px 8px rgba(25, 76, 145, .045);
+  transition: border-color .35s ease, box-shadow .35s ease, background .35s ease;
+}
+.nx-engine-part-index {
+  color: #3978c6;
+}
+.nx-engine-part>b { color: #202d40; }
+.nx-engine-part>small { color: #687b94; }
+.nx-code-stack {
+  border-color: #c7d8ef;
+  border-radius: 9px;
+  box-shadow: 0 28px 76px rgba(30, 82, 150, .14), 0 5px 18px rgba(30, 82, 150, .06);
+}
+.nx-code-stack-head b { color: #2767b5; }
+.nx-code-row>span { color: #6c95c7; }
+.nx-code-row code { color: #234b7a; }
+.nx-code-stack-foot { color: #7a8da7; }
+.nx-engine-core {
+  border-color: #c5d8f0;
+  background: linear-gradient(145deg, #f5f9ff 0%, #eaf2ff 100%);
+  box-shadow: 0 26px 72px rgba(34, 93, 165, .16);
+}
+.nx-engine-core-mark {
+  border-color: #9dbbe2;
+  color: #245f9f;
+  background: rgba(255,255,255,.72);
+}
+.nx-engine-core>b { color: #1f4f86; }
+.nx-engine-core>div i { color: #5d8bc4; }
+.nx-engine-core>small { color: #5f7898; }
+.nx-stage-caption { color: #7890ad; }
+@media(max-width:850px) {
+  .nx-decompose { height: auto; }
+  .nx-engine-part { transition: none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nx-decompose { height: auto !important; }
+  .nx-decompose-progress span { transform: scaleX(1) !important; }
+}
